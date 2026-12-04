@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Catch-light Side</title>
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1200px; padding:52px 60px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:34px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:17px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:32px; }
+  .col { text-align:center; }
+  .col h3 { font-size:21px; margin-bottom:14px; } .col h3 b { color:var(--gold); }
+  .pair { display:flex; gap:18px; justify-content:center; }
+  .pair img { display:block; width:240px; height:240px; filter:drop-shadow(0 6px 16px rgba(80,50,20,.16)); }
+  .win { position:relative; overflow:hidden; border-radius:16px; width:498px; height:170px; margin:18px auto 0; }
+  .win img { position:absolute; width:1300px; height:1300px; left:-401px; top:-499px; }
+  .small { display:flex; justify-content:center; align-items:end; gap:14px; margin-top:16px; }
+  .small img { display:block; }
+</style></head><body>
+  <h1>눈 반사광 <em>왼쪽 위 vs 오른쪽 위</em></h1>
+  <p class="lead">반사광의 크기(눈동자의 1/φ³)와 거리(눈동자/φ)는 같고 방향만 다릅니다. 몸의 빛은 왼쪽 위에서 옵니다.</p>
+  <div class="grid">
+    <div class="col"><h3><b>왼쪽 위</b> (지금)</h3>
+      <div class="pair"><img src="left-light.svg"><img src="left-dark.svg"></div>
+      <div class="win"><img src="left-light.svg"></div>
+      <div class="small"><img src="left-light.svg" width="96"><img src="left-light.svg" width="64"><img src="left-light.svg" width="48"></div></div>
+    <div class="col"><h3><b>오른쪽 위</b></h3>
+      <div class="pair"><img src="right-light.svg"><img src="right-dark.svg"></div>
+      <div class="win"><img src="right-light.svg"></div>
+      <div class="small"><img src="right-light.svg" width="96"><img src="right-light.svg" width="64"><img src="right-light.svg" width="48"></div></div>
+  </div>
+</body></html>

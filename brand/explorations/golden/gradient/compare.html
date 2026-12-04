@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Gradient Options</title>
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:60px 70px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:38px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:18px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:20px; margin-top:40px; }
+  .col { text-align:center; }
+  .col > img { display:block; width:268px; height:268px; margin:0 auto 16px; filter:drop-shadow(0 6px 16px rgba(80,50,20,.16)); }
+  .col h3 { font-size:20px; } .col h3 b { color:var(--gold); }
+  .col p { font-size:15px; color:var(--sub); line-height:1.55; margin-top:6px; min-height:94px; }
+  .small { display:flex; justify-content:center; align-items:end; gap:12px; margin-top:6px; }
+  .small img { display:block; }
+  .chips { display:flex; justify-content:center; gap:0; margin-top:14px; }
+  .chips i { width:44px; height:18px; display:block; } .chips i:first-child { border-radius:9px 0 0 9px; } .chips i:last-child { border-radius:0 9px 9px 0; }
+</style></head><body>
+  <h1>그라데이션 <em>시안 G1–G5</em></h1>
+  <p class="lead">형태는 v4(①②③ 적용)로 같고 칠만 다릅니다. 색 정지점의 위치와 빛의 방향·반경도 φ로 잡았습니다.</p>
+  <div class="grid">
+    <div class="col"><img src="G1-vertical.svg">
+      <h3><b>G1</b> 지금 (위→아래)</h3><p>2색 수직 그라데이션<br>#A3632F → #7A4122</p>
+      <div class="small"><img src="G1-vertical.svg" width="64"><img src="G1-vertical.svg" width="32"></div>
+      <div class="chips"><i style="background:#A3632F"></i><i style="background:#7A4122"></i></div></div>
+    <div class="col"><img src="G2-diagonal.svg">
+      <h3><b>G2</b> 사선 3색</h3><p>노트북 기울기(φ:1)를 따라 흐르는 빛<br>중간색 위치 1/φ</p>
+      <div class="small"><img src="G2-diagonal.svg" width="64"><img src="G2-diagonal.svg" width="32"></div>
+      <div class="chips"><i style="background:#C2803C"></i><i style="background:#96572A"></i><i style="background:#6B381C"></i></div></div>
+    <div class="col"><img src="G3-lamp.svg">
+      <h3><b>G3</b> 램프 빛</h3><p>왼쪽 귀 위에서 퍼지는 방사형<br>반경 φ⁴, 중간색 위치 1/φ²</p>
+      <div class="small"><img src="G3-lamp.svg" width="64"><img src="G3-lamp.svg" width="32"></div>
+      <div class="chips"><i style="background:#C2803C"></i><i style="background:#96572A"></i><i style="background:#6B381C"></i></div></div>
+    <div class="col"><img src="G4-lamp-split.svg">
+      <h3><b>G4</b> 램프 + 노트북 따로</h3><p>G3에 노트북만 자기 그라데이션<br>화면 윗부분이 빛을 받아 몸과 분리됨</p>
+      <div class="small"><img src="G4-lamp-split.svg" width="64"><img src="G4-lamp-split.svg" width="32"></div>
+      <div class="chips"><i style="background:#C2803C"></i><i style="background:#96572A"></i><i style="background:#6B381C"></i></div></div>
+    <div class="col"><img src="G5-lamp-honey.svg">
+      <h3><b>G5</b> G4 + 꿀색 부리 + 배경 빛</h3><p>부리를 꿀색 포인트로<br>배경도 같은 방향에서 은은하게 밝아짐</p>
+      <div class="small"><img src="G5-lamp-honey.svg" width="64"><img src="G5-lamp-honey.svg" width="32"></div>
+      <div class="chips"><i style="background:#C2803C"></i><i style="background:#96572A"></i><i style="background:#6B381C"></i><i style="background:#E0A040"></i></div></div>
+  </div>
+</body></html>

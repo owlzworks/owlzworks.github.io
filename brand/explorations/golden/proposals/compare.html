@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Owl Proposals</title>
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --line:#EADBC4; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:60px 70px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:38px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:18px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:36px; }
+  .card { background:#fff; border-radius:20px; padding:22px 24px 20px; }
+  .card h3 { font-size:21px; } .card h3 b { color:var(--gold); }
+  .card p { font-size:15px; color:var(--sub); margin:5px 0 16px; line-height:1.5; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; justify-items:center; }
+  figure { text-align:center; font-size:13px; color:var(--sub); }
+  figure img { display:block; width:150px; height:150px; margin-bottom:6px; }
+  figure.big img { width:200px; height:200px; }
+  .win { position:relative; overflow:hidden; border-radius:12px; width:205px; height:150px; margin-bottom:6px; }
+  .win img { position:absolute; width:1280px; height:1280px; max-width:none; margin:0; }
+  .rowlabel { font-size:13px; color:var(--sub); margin:10px 0 5px; } .rowlabel:first-of-type { margin-top:0; }
+  .px { display:flex; gap:8px; }
+  .px canvas { width:96px; height:96px; image-rendering:pixelated; border-radius:6px; }
+</style></head><body>
+  <h1>다듬기 제안 <em>①–⑤</em> 시안</h1>
+  <p class="lead">바탕은 지금의 v3입니다. 각 카드는 한 가지만 바꿨고, 마지막 카드는 전부 적용한 모습입니다. 새로 쓴 값도 모두 φ의 거듭제곱입니다.</p>
+
+  <div class="grid">
+    <div class="card"><h3><b>①</b> 작은 크기 전용</h3><p>반사광 제거 · 선과 틈 1/φ⁵ → 1/φ³ (16px·32px를 확대한 실제 픽셀)</p>
+      <div class="rowlabel">지금</div>
+      <div class="px"><canvas data-src="../icon-light-rounded-v3.svg" data-px="16"></canvas><canvas data-src="../icon-light-rounded-v3.svg" data-px="32"></canvas><canvas data-src="../icon-dark-rounded-v3.svg" data-px="16"></canvas><canvas data-src="../icon-dark-rounded-v3.svg" data-px="32"></canvas></div>
+      <div class="rowlabel">① 적용</div>
+      <div class="px"><canvas data-src="P1-small-light.svg" data-px="16"></canvas><canvas data-src="P1-small-light.svg" data-px="32"></canvas><canvas data-src="P1-small-dark.svg" data-px="16"></canvas><canvas data-src="P1-small-dark.svg" data-px="32"></canvas></div>
+      <div class="rowlabel">① + ② 함께</div>
+      <div class="px"><canvas data-src="P12-small-bigger-light.svg" data-px="16"></canvas><canvas data-src="P12-small-bigger-light.svg" data-px="32"></canvas><canvas data-src="P12-small-bigger-dark.svg" data-px="16"></canvas><canvas data-src="P12-small-bigger-dark.svg" data-px="32"></canvas></div>
+    </div>
+
+    <div class="card"><h3><b>②</b> 마크 키우기</h3><p>마크 크기 캔버스의 1/φ (61.8%) → 2/φ² (76.4%)</p>
+      <div class="pair">
+        <figure><img src="../icon-light-rounded-v3.svg">지금</figure><figure><img src="P2-bigger-light.svg">② 적용</figure>
+        <figure><img src="../icon-dark-rounded-v3.svg">지금</figure><figure><img src="P2-bigger-dark.svg">② 적용</figure>
+      </div></div>
+
+    <div class="card"><h3><b>③</b> 오른쪽 테 정리</h3><p>턱 아래 여백을 1/φ 넓혀, 테가 곧게 내려가 노트북 뒤로 들어감</p>
+      <div class="pair">
+        <figure><div class="win"><img src="../icon-light-v3.svg" style="left:-812px;top:-630px"></div>지금 (확대)</figure>
+        <figure><div class="win"><img src="P3-tuck-light.svg" style="left:-812px;top:-630px"></div>③ 적용 (확대)</figure>
+        <figure><img src="P3-tuck-light.svg">③ 적용</figure><figure><img src="P3-tuck-dark.svg">③ 적용</figure>
+      </div></div>
+
+    <div class="card"><h3><b>④</b> 시선</h3><p>두 눈동자를 노트북 쪽(오른쪽 아래)으로 1/φ⁴ 이동</p>
+      <div class="pair">
+        <figure><img src="../icon-light-rounded-v3.svg">지금</figure><figure><img src="P4-gaze-light.svg">④ 적용</figure>
+        <figure><img src="../icon-dark-rounded-v3.svg">지금</figure><figure><img src="P4-gaze-dark.svg">④ 적용</figure>
+      </div></div>
+
+    <div class="card"><h3><b>⑤</b> 라이트도 단색</h3><p>그라데이션 제거 · 몸, 눈동자, 부리 모두 #7A4122 한 색 (다크는 그대로)</p>
+      <div class="pair">
+        <figure class="big"><img src="../icon-light-rounded-v3.svg">지금</figure><figure class="big"><img src="P5-flat-light.svg">⑤ 적용</figure>
+      </div></div>
+
+    <div class="card"><h3><b>전부 적용</b> ② + ③ + ④ + ⑤</h3><p>아래 줄은 여기에 ①까지 더한 16px·32px 확대</p>
+      <div class="pair">
+        <figure><img src="ALL-light.svg">라이트</figure><figure><img src="ALL-dark.svg">다크</figure>
+      </div>
+      <div class="rowlabel" style="margin-top:12px">작은 크기 (① 포함)</div>
+      <div class="px"><canvas data-src="ALL-small-light.svg" data-px="16"></canvas><canvas data-src="ALL-small-light.svg" data-px="32"></canvas><canvas data-src="ALL-small-dark.svg" data-px="16"></canvas><canvas data-src="ALL-small-dark.svg" data-px="32"></canvas></div>
+    </div>
+  </div>
+<script>
+  // draw each icon at its real pixel size, then let CSS enlarge the pixels
+  for (const c of document.querySelectorAll('canvas[data-src]')) {
+    const n = +c.dataset.px, img = new Image();
+    c.width = c.height = n;
+    img.onload = () => c.getContext('2d').drawImage(img, 0, 0, n, n);
+    img.src = c.dataset.src;
+  }
+</script>
+</body></html>

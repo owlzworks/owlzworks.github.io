@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Owl v2 vs v3</title>
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --line:#EADBC4; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:64px 80px; background:#FFFBF2; color:var(--ink);
+         font-family:"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif; }
+  h1 { font-size:40px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:19px; color:var(--sub); }
+  h2 { font-size:22px; margin-bottom:16px; }
+  .pair { display:flex; gap:28px; margin-top:44px; align-items:flex-end; }
+  .pair figure { text-align:center; font-size:16px; color:var(--sub); }
+  .pair img { display:block; margin-bottom:10px; filter:drop-shadow(0 6px 18px rgba(80,50,20,.15)); }
+  .pair b { color:var(--ink); }
+  .vs { width:1px; align-self:stretch; background:var(--line); margin:0 8px; }
+  .crops { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; margin-top:52px; }
+  .crop { background:#fff; border-radius:18px; padding:18px 18px 16px; }
+  .crop h3 { font-size:19px; margin-bottom:4px; } .crop p { font-size:15px; color:var(--sub); margin-bottom:12px; }
+  .ab { display:flex; gap:10px; }
+  .win { position:relative; overflow:hidden; border-radius:10px; width:200px; height:170px; }
+  .win img { position:absolute; width:1280px; }
+  .tag { position:absolute; left:8px; top:6px; font-size:13px; font-weight:700; color:var(--sub); }
+  table { border-collapse:collapse; width:100%; font-size:17px; margin-top:52px; }
+  th { text-align:left; font-size:15px; color:var(--sub); font-weight:600; padding:8px 6px; border-bottom:2px solid var(--line); }
+  td { padding:10px 6px; border-bottom:1px solid var(--line); }
+  td:nth-child(n+2) { font-variant-numeric:tabular-nums; } td:last-child { color:var(--gold); font-weight:700; }
+</style></head><body>
+  <h1>부엉이 <em>v2 → v3</em> 비교</h1>
+  <p class="lead">리뷰 방향 반영 (귀·눈은 v2 유지): 미간 V 완화 · 노트북 접합 정리 · 라이트/다크 형태 일치. 모든 값은 여전히 φ의 거듭제곱입니다.</p>
+
+  <div class="pair">
+    <figure><img src="icon-light-rounded.svg" width="300"><b>v2</b> 라이트</figure>
+    <figure><img src="icon-light-rounded-v3.svg" width="300"><b>v3</b> 라이트</figure>
+    <div class="vs"></div>
+    <figure><img src="icon-dark-rounded.svg" width="300"><b>v2</b> 다크</figure>
+    <figure><img src="icon-dark-rounded-v3.svg" width="300"><b>v3</b> 다크</figure>
+  </div>
+
+  <div class="crops">
+    <div class="crop"><h3>① 미간 V</h3><p>V 모서리 1/φ⁵ → 1/φ³ (귀·눈은 v2 그대로)</p>
+      <div class="ab">
+        <div class="win"><img src="icon-light.svg" style="left:-540px;top:-385px"><span class="tag">v2</span></div>
+        <div class="win"><img src="icon-light-v3.svg" style="left:-540px;top:-385px"><span class="tag">v3</span></div>
+      </div></div>
+    <div class="crop"><h3>② 노트북 접합</h3><p>받침 1/φ² → 2/φ³ · 모든 모서리 1/φ³ 하나로</p>
+      <div class="ab">
+        <div class="win"><img src="icon-light.svg" style="left:-491px;top:-869px"><span class="tag">v2</span></div>
+        <div class="win"><img src="icon-light-v3.svg" style="left:-491px;top:-869px"><span class="tag">v3</span></div>
+      </div></div>
+    <div class="crop"><h3>③ 다크 노트북 구분선</h3><p>별도 윤곽선 → 라이트의 틈과 같은 도형</p>
+      <div class="ab">
+        <div class="win"><img src="icon-dark.svg" style="left:-605px;top:-691px"><span class="tag" style="color:#bbb">v2</span></div>
+        <div class="win"><img src="icon-dark-v3.svg" style="left:-605px;top:-691px"><span class="tag" style="color:#bbb">v3</span></div>
+      </div></div>
+  </div>
+
+  <table style="margin-top:44px">
+    <tr><th>항목</th><th>v2</th><th>v3</th><th>변화</th></tr>
+    <tr><td>귀 · 눈</td><td>귀 높이 0.369 · 눈동자 지름 1/φ</td><td>같음</td><td>v2 유지</td></tr>
+    <tr><td>미간 V 깊이</td><td>0.359</td><td>0.302</td><td>−16%</td></tr>
+    <tr><td>노트북 모서리 / 접합부</td><td>1/φ³ / 1/φ⁴</td><td>1/φ³ / 1/φ³</td><td>곡률 하나로</td></tr>
+    <tr><td>다크 버전 노트북 구분선</td><td>윤곽선 (선 두께 1/φ⁵)</td><td>라이트의 틈과 같은 모양 (1/φ⁵)</td><td>한 마스터</td></tr>
+    <tr><td>마크 크기 (폭 × 높이)</td><td>4.854 × 4.874</td><td>4.854 × 4.874</td><td>같음</td></tr>
+  </table>
+</body></html>

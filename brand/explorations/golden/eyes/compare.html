@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Eye Options</title>
+<!-- Capture at 1600×1350 → compare-eyes.png -->
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:56px 70px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:38px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:18px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:34px; }
+  .card { background:#fff; border-radius:20px; padding:22px 20px 20px; text-align:center; }
+  .card h3 { font-size:21px; } .card h3 b { color:var(--gold); }
+  .card p { font-size:15px; color:var(--sub); margin:5px 0 16px; }
+  .pair { display:flex; gap:14px; justify-content:center; }
+  .pair img { display:block; width:200px; height:200px; }
+  .win { position:relative; overflow:hidden; border-radius:14px; width:430px; height:150px; margin:14px auto 0; }
+  .win img { position:absolute; width:1200px; height:1200px; left:-385px; top:-463px; }
+  .small { display:flex; justify-content:center; align-items:end; gap:12px; margin-top:14px; }
+  .small img { display:block; }
+</style></head><body>
+  <h1>눈 <em>시안 E1–E6</em></h1>
+  <p class="lead">눈동자 크기(지름 1/φ)와 위치는 같고, 반사광의 모양만 다릅니다. 빛은 모두 왼쪽 위에서 옵니다.</p>
+  <div class="grid">
+    <div class="card"><h3><b>E1</b> 점 하나 (지금)</h3><p>눈동자의 1/φ³ 크기, 중심에서 눈동자/φ 거리</p>
+      <div class="pair"><img src="E1-dot-light.svg"><img src="E1-dot-dark.svg"></div>
+      <div class="win"><img src="E1-dot-light.svg"></div>
+      <div class="small"><img src="E1-dot-light.svg" width="72"><img src="E1-dot-light.svg" width="48"><img src="E1-dot-dark.svg" width="48"><img src="E1-dot-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>E2</b> 작은 점, 가장자리 쪽</h3><p>크기 1/φ⁴로 줄이고 테두리 가까이로</p>
+      <div class="pair"><img src="E2-glint-light.svg"><img src="E2-glint-dark.svg"></div>
+      <div class="win"><img src="E2-glint-light.svg"></div>
+      <div class="small"><img src="E2-glint-light.svg" width="72"><img src="E2-glint-light.svg" width="48"><img src="E2-glint-dark.svg" width="48"><img src="E2-glint-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>E3</b> 점 두 개</h3><p>큰 점 + 반대편 아래 작은 점(1/φ⁵)</p>
+      <div class="pair"><img src="E3-double-light.svg"><img src="E3-double-dark.svg"></div>
+      <div class="win"><img src="E3-double-light.svg"></div>
+      <div class="small"><img src="E3-double-light.svg" width="72"><img src="E3-double-light.svg" width="48"><img src="E3-double-dark.svg" width="48"><img src="E3-double-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>E4</b> 초승달 빛</h3><p>눈동자 윗변을 따라 흐르는 호 (두께 1/φ³)</p>
+      <div class="pair"><img src="E4-crescent-light.svg"><img src="E4-crescent-dark.svg"></div>
+      <div class="win"><img src="E4-crescent-light.svg"></div>
+      <div class="small"><img src="E4-crescent-light.svg" width="72"><img src="E4-crescent-light.svg" width="48"><img src="E4-crescent-dark.svg" width="48"><img src="E4-crescent-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>E5</b> 가장자리를 파먹는 빛</h3><p>테두리에 걸친 원(눈동자/φ²)이 눈동자를 베어냄</p>
+      <div class="pair"><img src="E5-notch-light.svg"><img src="E5-notch-dark.svg"></div>
+      <div class="win"><img src="E5-notch-light.svg"></div>
+      <div class="small"><img src="E5-notch-light.svg" width="72"><img src="E5-notch-light.svg" width="48"><img src="E5-notch-dark.svg" width="48"><img src="E5-notch-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>E6</b> 꿀색 홍채</h3><p>홍채는 부리와 같은 꿀색, 눈동자는 1/φ로 작게</p>
+      <div class="pair"><img src="E6-iris-light.svg"><img src="E6-iris-dark.svg"></div>
+      <div class="win"><img src="E6-iris-light.svg"></div>
+      <div class="small"><img src="E6-iris-light.svg" width="72"><img src="E6-iris-light.svg" width="48"><img src="E6-iris-dark.svg" width="48"><img src="E6-iris-dark.svg" width="72"></div></div>
+  </div>
+</body></html>

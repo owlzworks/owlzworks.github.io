@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Laptop Options</title>
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:60px 70px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:38px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:18px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:22px; margin-top:40px; }
+  .col { text-align:center; }
+  .col img { display:block; width:250px; margin:0 auto 14px; filter:drop-shadow(0 5px 14px rgba(80,50,20,.15)); }
+  .col h3 { font-size:20px; margin-top:4px; } .col h3 b { color:var(--gold); }
+  .col p { font-size:15px; color:var(--sub); line-height:1.55; margin-top:6px; min-height:70px; }
+  .small { display:flex; justify-content:center; align-items:end; gap:10px; margin-top:12px; }
+  .small img { margin:0; filter:none; }
+</style></head><body>
+  <h1>노트북 키우기 <em>시안 L1–L4</em></h1>
+  <p class="lead">바탕은 v3입니다 (귀·눈 v2). 화면 크기와 기울기, 받침 길이만 바꿨고 값은 모두 φ로 맞췄습니다.</p>
+  <div class="grid">
+    <div class="col"><img src="../icon-light-rounded-v3.svg"><img src="../icon-dark-rounded-v3.svg">
+      <h3>v3 (지금)</h3><p>화면 높이 φ · 윗변 2<br>받침은 날개 중심부터</p>
+      <div class="small"><img src="../icon-light-rounded-v3.svg" style="width:48px"><img src="../icon-light-rounded-v3.svg" style="width:32px"></div></div>
+    <div class="col"><img src="L1-light.svg"><img src="L1-dark.svg">
+      <h3><b>L1</b> 화면 확대</h3><p>화면 높이 φ + 1/φ² (=2) · 윗변 √5<br>받침을 배 왼쪽 끝까지</p>
+      <div class="small"><img src="L1-light.svg" style="width:48px"><img src="L1-light.svg" style="width:32px"></div></div>
+    <div class="col"><img src="L2-light.svg"><img src="L2-dark.svg">
+      <h3><b>L2</b> 확대 + 경첩 틈</h3><p>L1에 화면과 키보드 사이 1/φ⁵ 틈<br>두 부품으로 읽힘</p>
+      <div class="small"><img src="L2-light.svg" style="width:48px"><img src="L2-light.svg" style="width:32px"></div></div>
+    <div class="col"><img src="L3-light.svg"><img src="L3-dark.svg">
+      <h3><b>L3</b> 확대 + 틈 + 로고</h3><p>L2에 뚜껑 중심의 원 (반지름 1/φ³)<br>노트북 뒷면 신호가 가장 강함</p>
+      <div class="small"><img src="L3-light.svg" style="width:48px"><img src="L3-light.svg" style="width:32px"></div></div>
+    <div class="col"><img src="L4-light.svg"><img src="L4-dark.svg">
+      <h3><b>L4</b> 세운 화면</h3><p>기울기 φ² : 1 (≈69°) · 높이 2 · 윗변 2<br>+ 경첩 틈</p>
+      <div class="small"><img src="L4-light.svg" style="width:48px"><img src="L4-light.svg" style="width:32px"></div></div>
+  </div>
+</body></html>

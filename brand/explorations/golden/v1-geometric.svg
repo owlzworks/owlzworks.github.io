@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- OwlzWorks golden owl · mark width = canvas/φ · source: build.py -->
+<defs><linearGradient id="i-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF5DC"/><stop offset="1" stop-color="#FBE3B8"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#i-bg)"/>
+<g transform="translate(512 486.0288) scale(130.3777)">
+  <mask id="i-cut" maskUnits="userSpaceOnUse" x="-9" y="-9" width="18" height="18">
+    <rect x="-9" y="-9" width="18" height="18" fill="#fff"/>
+    <g fill="#000">
+    <circle cx="-0.809" cy="0" r="1"/><circle cx="0.809" cy="0" r="1"/>
+    <circle cx="0" cy="2" r="1.618"/>
+    </g>
+    <g fill="#000" stroke="#000" stroke-linejoin="round"><path d="M0.4322 1.3262 L1.8383 1.3262 L1.3317 2.1459 L-0.0743 2.1459 Z" stroke-width="0.3607"/><rect x="-1.2361" y="2.2361" width="2.618" height="0.382" rx="0.191" stroke-width="0.1803"/></g>
+  </mask>
+  <g fill="#7A4122">
+    <g mask="url(#i-cut)">
+      <circle cx="-0.809" cy="0" r="1.618"/><circle cx="0.809" cy="0" r="1.618"/>
+      <rect x="-0.809" y="-1.618" width="1.618" height="1.618"/>
+      <g transform="scale(-1 1)"><mask id="i-ear-1" maskUnits="userSpaceOnUse" x="-9" y="-9" width="18" height="18"><rect x="-9" y="-9" width="18" height="18" fill="#fff"/><circle cx="-0.191" cy="-1.4271" r="1.618" fill="#000"/><rect x="-9" y="0" width="18" height="9" fill="#000"/></mask><circle cx="-0.809" cy="-0.809" r="1.618" mask="url(#i-ear-1)"/></g><g transform="scale(1 1)"><mask id="i-ear1" maskUnits="userSpaceOnUse" x="-9" y="-9" width="18" height="18"><rect x="-9" y="-9" width="18" height="18" fill="#fff"/><circle cx="-0.191" cy="-1.4271" r="1.618" fill="#000"/><rect x="-9" y="0" width="18" height="9" fill="#000"/></mask><circle cx="-0.809" cy="-0.809" r="1.618" mask="url(#i-ear1)"/></g>
+      <circle cx="-1.4271" cy="1.618" r="1"/>
+    </g>
+    <circle cx="-0.809" cy="0" r="0.382"/><circle cx="0.809" cy="0" r="0.382"/>
+    <path d="M0 0.216 L0.1116 0.3013 L0 0.4393 L-0.1116 0.3013 Z" stroke="#7A4122" stroke-width="0.1115" stroke-linejoin="round"/>
+    <g stroke="#7A4122" stroke-linejoin="round"><path d="M0.4322 1.3262 L1.8383 1.3262 L1.3317 2.1459 L-0.0743 2.1459 Z" stroke-width="0.1803"/><rect x="-1.2361" y="2.2361" width="2.618" height="0.382" rx="0.191" stroke-width="0"/></g>
+  </g>
+</g>
+</svg>

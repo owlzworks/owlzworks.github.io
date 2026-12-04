@@ -58,9 +58,8 @@ body[data-lang="en"] .lang [data-en-active] { opacity: 1; font-weight: 700; }
   width: 200px;
   max-width: 44vw;
   height: auto;
-  aspect-ratio: 987 / 1026; /* matches the cropped viewBox */
+  aspect-ratio: 996 / 1000; /* matches assets/logo.svg */
   display: block;
-  color: var(--brown-deep); /* logo is drawn with fill="currentColor" */
   margin-bottom: 22px;
 }
 
