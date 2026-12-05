@@ -131,9 +131,10 @@ VARIANTS.update(CANDIDATES)
 VARIANTS.update(PROPOSALS)
 VARIANTS.update(GRADIENTS)
 # adopted: v4 shape + G6 colouring (lamp light, laptop lit on its own, honey beak)
-#          + S6 eyes: a round-ended bar as wide as the pupil, 2/φ² thick, outer end raised by slope 1/φ⁴ (8°)
+#          + S1 eyes: round pupils half covered by a lid line that passes pupil/φ² above the centre,
+#            outer end raised by slope 1/φ⁴ (8°)
 G6 = {**V4, "SHADE": "lamp-honey"}
-FINAL = {**G6, "EYE": "dash", "DASH_T": 2 * phi(-2), "LID_TILT": phi(-4)}
+FINAL = {**G6, "EYE": "lid", "LID_TILT": phi(-4)}
 FINAL_SMALL = {**FINAL, "NO_LIGHTS": True, "GAP": phi(-3), "LINE": phi(-3)}     # 16–32 px master
 VARIANTS.update({"final": FINAL, "final-small": FINAL_SMALL})
 HIGHLIGHTS = {"left": G6, "right": {**G6, "LIGHT_SIDE": 1}}
@@ -349,7 +350,12 @@ def flat_shape():
     return unary_union([G["owl"], G["laptop"], G["eyes"].difference(G["lights"]), G["beak"]])
 
 
-def owl_light(pid):
+def eyes_d():
+    return d(G["pupils"].difference(G["lights"]))
+
+
+def owl_light(pid, eyes=None):
+    """`eyes` replaces the eye markup (used by the blinking mark)"""
     if FLAT:
         return f'<path fill="{OWL[1]}" fill-rule="evenodd" d="{d(flat_shape())}"/>'
     u = 'gradientUnits="userSpaceOnUse"'
@@ -377,7 +383,7 @@ def owl_light(pid):
             f'<path fill="{body}" fill-rule="evenodd" d="{d(G["owl"])}"/>'
             f'<path fill="{lap}" d="{d(G["laptop"])}"/>'
             + (f'<path fill="{HONEY}" fill-rule="evenodd" d="{d(G["eyes"].difference(G["pupils"]).difference(G["lights"]))}"/>' if EYE == "iris" else "") +
-            f'<path fill="{PUPIL}" fill-rule="evenodd" d="{d(G["pupils"].difference(G["lights"]))}"/>'
+            (eyes or f'<path fill="{PUPIL}" fill-rule="evenodd" d="{eyes_d()}"/>') +
             f'<path fill="{beak}" d="{d(G["beak"])}"/>')
 
 
@@ -447,6 +453,59 @@ def mark():
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0:.4f} {Y0:.4f} {W:.4f} {H:.4f}" width="{W * 200:.0f}" height="{H * 200:.0f}">
 <!-- OwlzWorks owl mark (transparent) · 1 unit = face-circle radius · source: brand/icon/build.py -->
 {owl_light("m")}
+</svg>
+'''
+
+
+# Blinking: eye frames that share the final eyes' 8° tilt, from most open to shut
+BLINK_FRAMES = {
+    "s1": FINAL,                                                     # half-lidded (lid 1/φ² above the centre) — the icon's eyes
+    "s3": {**G6, "EYE": "lid", "LID_AT": 0, "LID_TILT": phi(-4)},    # half moon (lid at the centre)
+    "s6": {**G6, "EYE": "dash", "DASH_T": 2 * phi(-2), "LID_TILT": phi(-4)},   # bar (shut)
+}
+
+
+def _timeline(rest, other, moments, mid=None, step=0.05):
+    """rest frame, then at each (time, hold) show `other` for `hold` seconds, passing through `mid` on the way"""
+    out = [(0, rest)]
+    for t, hold in moments:
+        if mid:
+            out += [(t, mid), (t + step, other), (t + step + hold, mid), (t + 2 * step + hold, rest)]
+        else:
+            out += [(t, other), (t + hold, rest)]
+    return out
+
+
+_BLINKS = [(2.6, 0.12), (5.0, 0.11), (5.3, 0.10)]          # one blink, later two in a row
+BLINK = {   # name: (cycle seconds, timeline)
+    "D1": (6.0, _timeline("s1", "s6", _BLINKS)),                         # half-lidded, blinks shut
+    "D2": (6.0, _timeline("s3", "s6", _BLINKS)),                         # half moon, blinks shut
+    "D3": (6.0, _timeline("s1", "s6", _BLINKS, mid="s3")),               # half-lidded, lid passes the half moon
+    "D4": (7.0, _timeline("s6", "s1", [(3.0, 0.9), (4.1, 0.5)], mid="s3")),   # shut, opens for a look
+}
+
+
+def mark_blink(name):
+    """Animated mark: the eyes step through BLINK_FRAMES on a timeline.
+    The animation is CSS inside the SVG, so it also runs when the file is used as an <img>."""
+    cycle, timeline = BLINK[name]
+    rest = timeline[0][1]
+    used = [f for f in BLINK_FRAMES if any(f == g for _, g in timeline)]
+    paths = {}
+    for f in used:
+        VARIANTS["blink-frame"] = BLINK_FRAMES[f]
+        use("blink-frame")
+        paths[f] = eyes_d()
+    css = f".f{{animation:{cycle}s step-end infinite}}"
+    for f in used:
+        keys = " ".join(f"{t / cycle * 100:.2f}%{{opacity:{int(g == f)}}}" for t, g in timeline)
+        css += f".{f}{{opacity:{int(f == rest)};animation-name:k-{f}}}@keyframes k-{f}{{{keys}}}"
+    css += "@media (prefers-reduced-motion:reduce){.f{animation:none}}"
+    eyes = "".join(f'<path class="f {f}" fill="{PUPIL}" fill-rule="evenodd" d="{paths[f]}"/>' for f in used)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0:.4f} {Y0:.4f} {W:.4f} {H:.4f}" width="{W * 200:.0f}" height="{H * 200:.0f}">
+<!-- OwlzWorks owl mark, blinking ({name}: {" / ".join(used)}) · source: brand/icon/build.py -->
+<style>{css}</style>
+{owl_light("m", eyes)}
 </svg>
 '''
 
@@ -561,6 +620,13 @@ def write_explorations():
             use(variant)
             for theme in ("light", "dark"):
                 (out / folder / f"{variant}-{theme}.svg").write_text(icon(theme, rounded=True))
+    (out / "blink").mkdir(exist_ok=True)
+    for name in BLINK:
+        (out / "blink" / f"mark-blink-{name}.svg").write_text(mark_blink(name))
+    for f, cfg in BLINK_FRAMES.items():
+        VARIANTS["blink-frame"] = cfg
+        use("blink-frame")
+        (out / "blink" / f"frame-{f}.svg").write_text(mark())
     for variant, sfx in (("v2", ""), ("v3", "-v3")):
         use(variant)
         for theme in ("light", "dark"):
