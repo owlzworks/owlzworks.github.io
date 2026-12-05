@@ -20,7 +20,7 @@
 |---|---|
 | `icon/icon-light.svg`, `icon-light-rounded.svg` | 기본 아이콘 (꽉 찬 정사각 / 둥근 모서리) |
 | `icon/icon-dark.svg`, `icon-dark-rounded.svg` | 다크 — 한 색만 사용 |
-| `icon/icon-small-light.svg`, `icon-small-dark.svg` | 32px 이하용 (반사광 없음, 선·틈 굵게) |
+| `icon/icon-small-light.svg`, `icon-small-dark.svg` | 32px 이하용 (선·틈 굵게) |
 | `icon/mark.svg` | 투명 배경 마크 (그라데이션) |
 | `icon/mark-flat.svg` | 단색 마크 `#7A4122` — 인쇄·각인·자수 |
 | `icon/mark-mono.svg` | 1색 마크 (다크 아이콘과 같은 도형, 색은 CSS `color`) |
@@ -73,4 +73,5 @@
   - `laptop/` 노트북 확대 L1–L4 (채택 안 함)
   - `proposals/` 다듬기 제안 ①–⑤ (①②③ 채택, ④ 시선 거부, ⑤ 단색은 `mark-flat`으로)
   - `gradient/` 그라데이션 G1–G6 (G6 채택)
-  - `highlight/` 눈 반사광 왼쪽/오른쪽 (왼쪽 유지) · `eyes/` 눈 E1–E6 (E3 채택)
+  - `highlight/` 눈 반사광 왼쪽/오른쪽 · `eyes/` 눈 E1–E6 (E3을 썼다가 교체)
+  - `eyes2/` 눈 다시 고르기 R1–R8, 치켜올린 R7a–c · `eyes3/` "-ㅅ-" 눈 S1–S8과 각도 비교 (S6 8° 채택 — 지금 눈)

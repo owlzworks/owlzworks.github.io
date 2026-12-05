@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>S6 Smoother</title>
+<!-- Capture at 1140×1320 with device scale 2 → compare-s6-smooth.png -->
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1140px; padding:52px 60px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:34px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:17px; color:var(--sub); line-height:1.5; }
+  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; margin-top:28px; }
+  .card { background:#fff; border-radius:20px; padding:22px 20px 20px; text-align:center; }
+  .card.now { background:#F6EEDD; }
+  .card h3 { font-size:21px; } .card h3 b { color:var(--gold); }
+  .card p { font-size:15px; color:var(--sub); margin:5px 0 16px; }
+  .pair { display:flex; gap:14px; justify-content:center; }
+  .pair img { display:block; width:200px; height:200px; }
+  .label { font-size:13px; color:var(--sub); margin:14px 0 6px; }
+  canvas { width:415px; height:105px; image-rendering:pixelated; border-radius:12px; display:block; margin:0 auto; }
+  .small { display:flex; justify-content:center; align-items:end; gap:12px; margin-top:14px; }
+  .small img { display:block; }
+</style></head><body>
+  <h1>S6 8° <em>자글자글함 줄이기</em></h1>
+  <p class="lead">위쪽 아이콘은 고해상도(2배) 화면에서 보이는 모습이고, 아래 확대는 저해상도(1배) 화면에서 200px 아이콘의 눈을 5배로 키운 실제 픽셀입니다.</p>
+  <div class="grid">
+    <div class="card now"><h3><b>지금</b> S6 8°</h3><p>두께 2/φ² (눈동자 반지름의 0.76배)</p>
+      <div class="pair"><img src="U1-now-light.svg"><img src="U1-now-dark.svg"></div>
+      <div class="label">저해상도(1배)에서의 눈 — 5배 확대</div>
+      <canvas data-src="U1-now-light.svg"></canvas>
+      <div class="small"><img src="U1-now-light.svg" width="72"><img src="U1-now-light.svg" width="48"><img src="U1-now-dark.svg" width="48"><img src="U1-now-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>U2</b> 더 굵게</h3><p>두께를 눈동자 반지름만큼 — 가로 2 : 세로 1</p>
+      <div class="pair"><img src="U2-thick-light.svg"><img src="U2-thick-dark.svg"></div>
+      <div class="label">저해상도(1배)에서의 눈 — 5배 확대</div>
+      <canvas data-src="U2-thick-light.svg"></canvas>
+      <div class="small"><img src="U2-thick-light.svg" width="72"><img src="U2-thick-light.svg" width="48"><img src="U2-thick-dark.svg" width="48"><img src="U2-thick-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>U3</b> 전체를 크게</h3><p>눈 폭 0.618 → 0.764, 비율은 그대로</p>
+      <div class="pair"><img src="U3-big-light.svg"><img src="U3-big-dark.svg"></div>
+      <div class="label">저해상도(1배)에서의 눈 — 5배 확대</div>
+      <canvas data-src="U3-big-light.svg"></canvas>
+      <div class="small"><img src="U3-big-light.svg" width="72"><img src="U3-big-light.svg" width="48"><img src="U3-big-dark.svg" width="48"><img src="U3-big-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>U4</b> 타원</h3><p>U2 크기의 타원 — 끝이 갸름해지고 직선 변이 없어짐</p>
+      <div class="pair"><img src="U4-ellipse-light.svg"><img src="U4-ellipse-dark.svg"></div>
+      <div class="label">저해상도(1배)에서의 눈 — 5배 확대</div>
+      <canvas data-src="U4-ellipse-light.svg"></canvas>
+      <div class="small"><img src="U4-ellipse-light.svg" width="72"><img src="U4-ellipse-light.svg" width="48"><img src="U4-ellipse-dark.svg" width="48"><img src="U4-ellipse-dark.svg" width="72"></div></div>
+  </div>
+<script>
+  // draw the eye region of a 200px icon at its real 1x pixels (83×21), then let CSS enlarge the pixels
+  for (const c of document.querySelectorAll("canvas[data-src]")) {
+    const img = new Image();
+    c.width = 83; c.height = 21;
+    img.onload = () => c.getContext("2d").drawImage(img, 300, 398, 424, 108, 0, 0, 83, 21);
+    img.src = c.dataset.src;
+  }
+</script>
+</body></html>

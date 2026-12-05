@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>S6 Angles</title>
+<!-- Capture at 1600×2030 → compare-s6-angles.png -->
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:56px 70px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:38px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:18px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:34px; }
+  .card { background:#fff; border-radius:20px; padding:22px 20px 20px; text-align:center; }
+  .card.now { background:#F6EEDD; }
+  .card h3 { font-size:21px; } .card h3 b { color:var(--gold); }
+  .card p { font-size:15px; color:var(--sub); margin:5px 0 16px; }
+  .pair { display:flex; gap:14px; justify-content:center; }
+  .pair img { display:block; width:200px; height:200px; }
+  .win { position:relative; overflow:hidden; border-radius:14px; width:430px; height:176px; margin:14px auto 0; }
+  .win img { position:absolute; width:1200px; height:1200px; left:-385px; top:-456px; }
+  .small { display:flex; justify-content:center; align-items:end; gap:12px; margin-top:14px; }
+  .small img { display:block; }
+</style></head><body>
+  <h1>S6 굵은 일자 눈 <em>각도 비교</em></h1>
+  <p class="lead">막대의 크기와 위치는 같고 기울기만 다릅니다. 양수는 바깥쪽 끝이 올라가고, 음수는 내려갑니다.</p>
+  <div class="grid">
+    <div class="card "><h3><b>0°</b> 수평 (S5)</h3><p>기울기 없음</p>
+      <div class="pair"><img src="T0-0-light.svg"><img src="T0-0-dark.svg"></div>
+      <div class="win"><img src="T0-0-light.svg"></div>
+      <div class="small"><img src="T0-0-light.svg" width="72"><img src="T0-0-light.svg" width="48"><img src="T0-0-dark.svg" width="48"><img src="T0-0-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>3°</b> 아주 조금</h3><p>기울기 1/φ⁶</p>
+      <div class="pair"><img src="T1-3-light.svg"><img src="T1-3-dark.svg"></div>
+      <div class="win"><img src="T1-3-light.svg"></div>
+      <div class="small"><img src="T1-3-light.svg" width="72"><img src="T1-3-light.svg" width="48"><img src="T1-3-dark.svg" width="48"><img src="T1-3-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>5°</b> 조금</h3><p>기울기 1/φ⁵</p>
+      <div class="pair"><img src="T2-5-light.svg"><img src="T2-5-dark.svg"></div>
+      <div class="win"><img src="T2-5-light.svg"></div>
+      <div class="small"><img src="T2-5-light.svg" width="72"><img src="T2-5-light.svg" width="48"><img src="T2-5-dark.svg" width="48"><img src="T2-5-dark.svg" width="72"></div></div>
+    <div class="card now"><h3><b>8°</b> S6 — 고르신 것</h3><p>기울기 1/φ⁴</p>
+      <div class="pair"><img src="T3-8-light.svg"><img src="T3-8-dark.svg"></div>
+      <div class="win"><img src="T3-8-light.svg"></div>
+      <div class="small"><img src="T3-8-light.svg" width="72"><img src="T3-8-light.svg" width="48"><img src="T3-8-dark.svg" width="48"><img src="T3-8-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>10°</b> 조금 더</h3><p>기울기 2/φ⁵</p>
+      <div class="pair"><img src="T4-10-light.svg"><img src="T4-10-dark.svg"></div>
+      <div class="win"><img src="T4-10-light.svg"></div>
+      <div class="small"><img src="T4-10-light.svg" width="72"><img src="T4-10-light.svg" width="48"><img src="T4-10-dark.svg" width="48"><img src="T4-10-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>13°</b> R7a와 같은 각도</h3><p>기울기 1/φ³</p>
+      <div class="pair"><img src="T5-13-light.svg"><img src="T5-13-dark.svg"></div>
+      <div class="win"><img src="T5-13-light.svg"></div>
+      <div class="small"><img src="T5-13-light.svg" width="72"><img src="T5-13-light.svg" width="48"><img src="T5-13-dark.svg" width="48"><img src="T5-13-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>21°</b> 많이</h3><p>기울기 1/φ²</p>
+      <div class="pair"><img src="T6-21-light.svg"><img src="T6-21-dark.svg"></div>
+      <div class="win"><img src="T6-21-light.svg"></div>
+      <div class="small"><img src="T6-21-light.svg" width="72"><img src="T6-21-light.svg" width="48"><img src="T6-21-dark.svg" width="48"><img src="T6-21-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>−5°</b> 반대로 조금 내림</h3><p>바깥쪽 끝이 내려감</p>
+      <div class="pair"><img src="T7-minus5-light.svg"><img src="T7-minus5-dark.svg"></div>
+      <div class="win"><img src="T7-minus5-light.svg"></div>
+      <div class="small"><img src="T7-minus5-light.svg" width="72"><img src="T7-minus5-light.svg" width="48"><img src="T7-minus5-dark.svg" width="48"><img src="T7-minus5-dark.svg" width="72"></div></div>
+    <div class="card "><h3><b>−8°</b> 반대로 내림</h3><p>바깥쪽 끝이 내려감</p>
+      <div class="pair"><img src="T8-minus8-light.svg"><img src="T8-minus8-dark.svg"></div>
+      <div class="win"><img src="T8-minus8-light.svg"></div>
+      <div class="small"><img src="T8-minus8-light.svg" width="72"><img src="T8-minus8-light.svg" width="48"><img src="T8-minus8-dark.svg" width="48"><img src="T8-minus8-dark.svg" width="72"></div></div>
+  </div>
+</body></html>

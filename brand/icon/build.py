@@ -15,7 +15,8 @@ import re
 import sys
 import math
 from pathlib import Path
-from shapely.geometry import Point, Polygon, box
+from shapely.affinity import rotate, scale as stretch
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 PHI = (1 + 5 ** 0.5) / 2
@@ -69,7 +70,12 @@ PAPER, INK = "#FBF6EE", "#1E1A18"
 HINGE       = False                         # thin gap between screen and keyboard
 LID_LOGO    = 0                             # radius of a round logo cut into the screen back (0 = none)
 DARK_GAP    = False                         # dark: draw the laptop separation as the same gap ring as light
-EYE         = "dot"                         # catch-light style: dot | glint | double | crescent | notch | iris
+EYE         = "dot"                         # eye style: dot | glint | double | crescent | notch | iris | plain | oval | oval-glint | lid | dash | smile
+LID_AT      = phi(-2)                       # "lid" eyes: the lid line passes this far above the eye centre (× pupil radius)
+DASH_T      = 2 * phi(-3)                   # "dash" eyes: bar thickness (× pupil radius)
+DASH_SHAPE  = "bar"                         # bar (round-ended) | ellipse (tapered ends)
+BEAK_SHAPE  = "kite"                        # kite (diamond) | caret (ㅅ)
+LID_TILT    = 0                             # "lid" eyes: slope of the lid line, outer ends raised (0 = flat)
 LIGHT_SIDE  = -1                            # catch-light on the upper left (−1) or upper right (+1) of each pupil
 NO_LIGHTS   = False                         # small sizes: drop the catch-lights
 MARK_FRAC   = 1 / PHI                       # longer side of the mark as a fraction of the canvas
@@ -124,9 +130,10 @@ GRADIENTS = {
 VARIANTS.update(CANDIDATES)
 VARIANTS.update(PROPOSALS)
 VARIANTS.update(GRADIENTS)
-# adopted: v4 shape + G6 colouring (lamp light, laptop lit on its own, honey beak) + E3 eyes (two catch-lights)
+# adopted: v4 shape + G6 colouring (lamp light, laptop lit on its own, honey beak)
+#          + S6 eyes: a round-ended bar as wide as the pupil, 2/φ² thick, outer end raised by slope 1/φ⁴ (8°)
 G6 = {**V4, "SHADE": "lamp-honey"}
-FINAL = {**G6, "EYE": "double"}
+FINAL = {**G6, "EYE": "dash", "DASH_T": 2 * phi(-2), "LID_TILT": phi(-4)}
 FINAL_SMALL = {**FINAL, "NO_LIGHTS": True, "GAP": phi(-3), "LINE": phi(-3)}     # 16–32 px master
 VARIANTS.update({"final": FINAL, "final-small": FINAL_SMALL})
 HIGHLIGHTS = {"left": G6, "right": {**G6, "LIGHT_SIDE": 1}}
@@ -134,6 +141,48 @@ VARIANTS.update({f"hl-{k}": v for k, v in HIGHLIGHTS.items()})
 EYES = {f"E{i}-{name}": {**G6, "EYE": name}
         for i, name in enumerate(("dot", "glint", "double", "crescent", "notch", "iris"), 1)}
 VARIANTS.update(EYES)
+# second round: calmer eyes (the two catch-lights felt like too much)
+EYES2 = {
+    "R0-now":         {**G6, "EYE": "double"},
+    "R1-plain":       {**G6, "EYE": "plain"},
+    "R2-plain-small": {**G6, "EYE": "plain", "PUPIL_R": phi(-3)},
+    "R3-glint":       {**G6, "EYE": "glint"},
+    "R4-glint-small": {**G6, "EYE": "glint", "PUPIL_R": phi(-3)},
+    "R5-oval":        {**G6, "EYE": "oval"},
+    "R6-oval-glint":  {**G6, "EYE": "oval-glint"},
+    "R7-lid":         {**G6, "EYE": "lid"},
+    "R8-smile":       {**G6, "EYE": "smile"},
+}
+# R7 with the outer ends of the lids raised (a bit fierce): slope 1/φ³, 1/φ², 1/φ
+EYES2.update({f"R7{c}-lid-tilt": {**G6, "EYE": "lid", "LID_TILT": phi(-n)} for c, n in (("a", 3), ("b", 2), ("c", 1))})
+# third round: the "-ㅅ-" face — flat, deadpan eyes (R7a read as too angry)
+_T4 = phi(-4)        # 8° tilt, gentler than R7a's 13°
+EYES3 = {
+    "S0-R7a":        {**G6, "EYE": "lid", "LID_TILT": phi(-3)},
+    "S1-lid-soft":   {**G6, "EYE": "lid", "LID_TILT": _T4},
+    "S2-half":       {**G6, "EYE": "lid", "LID_AT": 0},
+    "S3-half-soft":  {**G6, "EYE": "lid", "LID_AT": 0, "LID_TILT": _T4},
+    "S4-dash":       {**G6, "EYE": "dash"},
+    "S5-dash-bold":  {**G6, "EYE": "dash", "DASH_T": 2 * phi(-2)},
+    "S6-dash-soft":  {**G6, "EYE": "dash", "DASH_T": 2 * phi(-2), "LID_TILT": _T4},
+    "S7-dash-caret": {**G6, "EYE": "dash", "BEAK_SHAPE": "caret"},
+    "S8-half-caret": {**G6, "EYE": "lid", "LID_AT": 0, "BEAK_SHAPE": "caret"},
+}
+# S6 (bold dash) at other angles; negative = outer ends lowered
+_S6 = {**G6, "EYE": "dash", "DASH_T": 2 * phi(-2)}
+for _name, _slope in (("T0-0", 0), ("T1-3", phi(-6)), ("T2-5", phi(-5)), ("T3-8", phi(-4)), ("T4-10", 2 * phi(-5)),
+                      ("T5-13", phi(-3)), ("T6-21", phi(-2)), ("T7-minus5", -phi(-5)), ("T8-minus8", -phi(-4))):
+    EYES3[_name] = {**_S6, "LID_TILT": _slope}
+# the 8° bar looked jagged at low resolution: sturdier versions of the same eye
+_T8 = {**_S6, "LID_TILT": phi(-4)}
+EYES3.update({
+    "U1-now":     {**_T8},
+    "U2-thick":   {**_T8, "DASH_T": 1},
+    "U3-big":     {**_T8, "PUPIL_R": phi(-2)},
+    "U4-ellipse": {**_T8, "DASH_T": 1, "DASH_SHAPE": "ellipse"},
+})
+VARIANTS.update(EYES2)
+VARIANTS.update(EYES3)
 VARIANTS.update({f"hl-{k}": v for k, v in HIGHLIGHTS.items()})
 DEFAULTS = {k: v for k, v in dict(globals()).items() if k.isupper()}
 
@@ -212,6 +261,7 @@ def geometry():
 
     gz = GAZE / math.sqrt(2)
     pr, k = PUPIL_R, 1 / math.sqrt(2)
+    EMPTY = Point(0, 0).buffer(0)
     eyes, pupils, lights = [], [], []
     for sx in (-1, 1):
         cx, cy = sx * e + gz, gz
@@ -231,13 +281,42 @@ def geometry():
         elif EYE == "iris":         # honey iris, dark pupil pupil/φ, dot on the pupil's rim
             pupil = C(cx, cy, pr / PHI)
             light = C(*at(pr / PHI), LIGHT_R)
+        elif EYE == "plain":        # no catch-light at all
+            light = EMPTY
+        elif EYE in ("oval", "oval-glint"):   # tall golden ellipse (1 : φ), same area as the round pupil
+            eye = pupil = stretch(pupil, xfact=1 / math.sqrt(PHI), yfact=math.sqrt(PHI))
+            light = EMPTY if EYE == "oval" else C(cx + LIGHT_SIDE * pr * phi(-2), cy - pr / PHI, pr * phi(-4))
+        elif EYE == "lid":          # half-lidded: the top of the pupil is cut by the lid line, which passes
+            y0, far = cy - pr * LID_AT, 2 * pr          # LID_AT above the centre; LID_TILT raises its outer end
+            lid_line = Polygon([(cx - far, y0 + LID_TILT * sx * far), (cx + far, y0 - LID_TILT * sx * far),
+                                (cx + far, cy - 9), (cx - far, cy - 9)])
+            eye = pupil = open_(pupil.difference(lid_line), pr * phi(-3))
+            light = EMPTY
+        elif EYE == "dash":         # "- -": a round-ended bar as wide as the pupil; LID_TILT raises its outer end
+            t = pr * DASH_T
+            hw = pr - t / 2
+            if DASH_SHAPE == "ellipse":
+                eye = pupil = rotate(stretch(C(cx, cy, pr), yfact=DASH_T / 2), -sx * math.degrees(math.atan(LID_TILT)), origin=(cx, cy))
+            else:
+                eye = pupil = LineString([(cx - hw, cy + LID_TILT * sx * hw), (cx + hw, cy - LID_TILT * sx * hw)]).buffer(t / 2, quad_segs=Q)
+            light = EMPTY
+        elif EYE == "smile":        # closed, smiling: upper half of a ring, stroke 2/φ³ of the pupil
+            t = pr * 2 * phi(-3)
+            ring = C(cx, cy + pr / 2, pr).difference(C(cx, cy + pr / 2, pr - t))
+            eye = pupil = open_(ring.intersection(box(cx - 2 * pr, cy - 2 * pr, cx + 2 * pr, cy + pr / 2)), t * 0.49)
+            light = EMPTY
         if NO_LIGHTS:
-            light = Point(0, 0).buffer(0)
+            light = EMPTY
         eyes.append(eye); pupils.append(pupil); lights.append(light)
     eyes, pupils, lights = unary_union(eyes), unary_union(pupils), unary_union(lights)
     kite = Polygon([(0, BEAK_TOP), (BEAK_W / 2, BEAK_TOP + BEAK_H * phi(-2)),
                     (0, BEAK_TOP + BEAK_H), (-BEAK_W / 2, BEAK_TOP + BEAK_H * phi(-2))])
     beak = kite.buffer(-R_BEAK, join_style="mitre").buffer(R_BEAK, quad_segs=Q)   # round the corners, keep the size
+    if BEAK_SHAPE == "caret":       # "ㅅ": two strokes from the top, width BEAK_W, height BEAK_W/φ, stroke BEAK_W/φ³
+        t = BEAK_W * phi(-3)
+        top = BEAK_TOP + t / 2
+        beak = LineString([(-BEAK_W / 2 + t / 2, top + BEAK_W / PHI - t), (0, top), (BEAK_W / 2 - t / 2, top + BEAK_W / PHI - t)]) \
+            .buffer(t / 2, quad_segs=Q, join_style="round")
     return dict(owl=owl, laptop=laptop, face=face.intersection(silhouette), silhouette=silhouette,
                 eyes=eyes, pupils=pupils, lights=lights, beak=beak, bounds=unary_union([owl, laptop]).bounds)
 
@@ -476,11 +555,12 @@ def write_explorations():
         use(f"hl-{name}")
         for theme in ("light", "dark"):
             (out / "highlight" / f"{name}-{theme}.svg").write_text(icon(theme, rounded=True))
-    (out / "eyes").mkdir(exist_ok=True)
-    for variant in EYES:
-        use(variant)
-        for theme in ("light", "dark"):
-            (out / "eyes" / f"{variant}-{theme}.svg").write_text(icon(theme, rounded=True))
+    for folder, group in (("eyes", EYES), ("eyes2", EYES2), ("eyes3", EYES3)):
+        (out / folder).mkdir(exist_ok=True)
+        for variant in group:
+            use(variant)
+            for theme in ("light", "dark"):
+                (out / folder / f"{variant}-{theme}.svg").write_text(icon(theme, rounded=True))
     for variant, sfx in (("v2", ""), ("v3", "-v3")):
         use(variant)
         for theme in ("light", "dark"):

@@ -44,7 +44,7 @@
         <img src="icon-light-rounded.svg" width="72"><img src="icon-light-rounded.svg" width="48"><img src="icon-small-light.svg" width="32"><img src="icon-small-light.svg" width="16">
         <img src="icon-dark-rounded.svg" width="72"><img src="icon-dark-rounded.svg" width="48"><img src="icon-small-dark.svg" width="32"><img src="icon-small-dark.svg" width="16">
       </div>
-      <p class="note">32px 이하는 icon-small-* 사용<br>(반사광 없음, 틈·선 1/φ³)</p>
+      <p class="note">32px 이하는 icon-small-* 사용<br>(틈·선을 1/φ³으로 굵게)</p>
     </div>
   </div>
 
@@ -52,7 +52,7 @@
     <div style="width:620px;flex:none">
       <h2>작도 <small>— 원 13개(8종) + 직선</small></h2>
       <img src="construction.svg" width="620" style="border-radius:16px;border:1px solid var(--line)">
-      <p class="note">실선 원: 머리 φ · 얼굴 1 · 눈동자 지름 1/φ · 귀 바깥 1/φ · 날개 1<br>
+      <p class="note">실선 원: 머리 φ · 얼굴 1 · 눈 폭 1/φ · 귀 바깥 1/φ · 날개 1<br>
         점선 원: 정수리 φ³ · 귀 안쪽 φ (머리 원 꼭대기에 접함) · 배 1<br>
         가로선: 정수리 −φ · 눈 · 화면 윗변 · 받침 · 바닥 φ/2 + 2</p>
       <h2 style="margin-top:34px">색</h2>
@@ -67,8 +67,8 @@
     <div style="flex:1">
       <h2>비율 <small>(φ = 1.618…, 단위 = 얼굴 원 반지름)</small></h2>
       <table>
-        <tr><td>눈</td><td>간격 · 눈동자 지름</td><td>φ · 1/φ</td></tr>
-        <tr><td>눈 반사광</td><td>왼쪽 위 큰 점(눈동자의 1/φ³) + 오른쪽 아래 작은 점(1/φ⁵), 둘 다 중심에서 눈동자/φ</td><td>1/φ³ · 1/φ⁵</td></tr>
+        <tr><td>눈</td><td>간격 · 폭. 끝이 둥근 막대이고 두께는 폭의 1/φ²</td><td>φ · 1/φ</td></tr>
+        <tr><td>눈 기울기</td><td>바깥쪽 끝이 올라감 — 기울기 1/φ⁴ (8.3°)</td><td>1/φ⁴</td></tr>
         <tr><td>머리</td><td>눈과 같은 중심 원 → 테 두께 φ − 1</td><td>φ · 1/φ</td></tr>
         <tr><td>정수리</td><td>두 머리 원 꼭대기를 지나는 호, 이음 모서리</td><td>φ³ · 1/φ</td></tr>
         <tr><td>귀 바깥 곡선</td><td>반지름 1/φ 원, 중심 (φ, −φ) — 머리 원과 만나는 곳이 홈</td><td>1/φ</td></tr>
@@ -83,7 +83,7 @@
         <tr><td>틈 · 선 두께</td><td>노트북과 몸 사이 · 다크 버전 선 (작은 크기는 1/φ³)</td><td>1/φ⁵</td></tr>
         <tr><td>몸의 빛</td><td>광원 = 왼쪽 귀 원 중심 (−φ, −φ)에서 퍼지는 방사형, 중간색 위치 1/φ²</td><td>반경 φ⁴</td></tr>
         <tr><td>노트북의 빛</td><td>화면 기울기 φ:1 방향 선형, 중간색 위치 1/φ</td><td>1/φ</td></tr>
-        <tr><td>다크 · 1색</td><td>한 색 + 구멍. 선·눈동자·부리는 뚫리고 반사광만 남음</td><td>1색</td></tr>
+        <tr><td>다크 · 1색</td><td>한 색 + 구멍. 선·눈·부리가 뚫려 배경이 보임</td><td>1색</td></tr>
         <tr><td>마크 크기</td><td>폭 3φ, 높이는 폭의 100.4% — 사실상 정사각형</td><td>4.854 × 4.874</td></tr>
         <tr><td>아이콘 배치</td><td>마크 긴 변 = 캔버스 × 2/φ², 둥근 모서리 = 캔버스 / φ³</td><td>0.764 · 0.236</td></tr>
       </table>

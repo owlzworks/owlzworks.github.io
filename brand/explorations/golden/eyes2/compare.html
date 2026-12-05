@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Eye Options, Round 2</title>
+<!-- Capture at 1600×2030 → compare-eyes2.png -->
+<style>
+  :root { --ink:#3D2A1C; --sub:#8A7360; --gold:#C8962E; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1600px; padding:56px 70px; background:#FFFBF2; color:var(--ink); font-family:"Apple SD Gothic Neo",system-ui,sans-serif; }
+  h1 { font-size:38px; } h1 em { font-style:normal; color:var(--gold); }
+  .lead { margin-top:8px; font-size:18px; color:var(--sub); }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:34px; }
+  .card { background:#fff; border-radius:20px; padding:22px 20px 20px; text-align:center; }
+  .card.now { background:#F6EEDD; }
+  .card h3 { font-size:21px; } .card h3 b { color:var(--gold); }
+  .card p { font-size:15px; color:var(--sub); margin:5px 0 16px; }
+  .pair { display:flex; gap:14px; justify-content:center; }
+  .pair img { display:block; width:200px; height:200px; }
+  .win { position:relative; overflow:hidden; border-radius:14px; width:430px; height:176px; margin:14px auto 0; }
+  .win img { position:absolute; width:1200px; height:1200px; left:-385px; top:-456px; }
+  .small { display:flex; justify-content:center; align-items:end; gap:12px; margin-top:14px; }
+  .small img { display:block; }
+</style></head><body>
+  <h1>눈 다시 고르기 <em>R1–R8</em></h1>
+  <p class="lead">첫 칸이 지금 눈입니다. 눈의 위치는 모두 같고, 반사광·크기·모양을 바꿨습니다.</p>
+  <div class="grid">
+    <div class="card now"><h3><b>지금</b> 점 두 개</h3><p>큰 점 + 작은 점. 비교 기준</p>
+      <div class="pair"><img src="R0-now-light.svg"><img src="R0-now-dark.svg"></div>
+      <div class="win"><img src="R0-now-light.svg"></div>
+      <div class="small"><img src="R0-now-light.svg" width="72"><img src="R0-now-light.svg" width="48"><img src="R0-now-dark.svg" width="48"><img src="R0-now-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R1</b> 민눈</h3><p>반사광 없이 까만 점만</p>
+      <div class="pair"><img src="R1-plain-light.svg"><img src="R1-plain-dark.svg"></div>
+      <div class="win"><img src="R1-plain-light.svg"></div>
+      <div class="small"><img src="R1-plain-light.svg" width="72"><img src="R1-plain-light.svg" width="48"><img src="R1-plain-dark.svg" width="48"><img src="R1-plain-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R2</b> 작은 민눈</h3><p>눈동자 지름 1/φ → 2/φ³ (0.618 → 0.472)</p>
+      <div class="pair"><img src="R2-plain-small-light.svg"><img src="R2-plain-small-dark.svg"></div>
+      <div class="win"><img src="R2-plain-small-light.svg"></div>
+      <div class="small"><img src="R2-plain-small-light.svg" width="72"><img src="R2-plain-small-light.svg" width="48"><img src="R2-plain-small-dark.svg" width="48"><img src="R2-plain-small-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R3</b> 작은 반짝임 하나</h3><p>가장자리 쪽 작은 점(1/φ⁴) 하나만</p>
+      <div class="pair"><img src="R3-glint-light.svg"><img src="R3-glint-dark.svg"></div>
+      <div class="win"><img src="R3-glint-light.svg"></div>
+      <div class="small"><img src="R3-glint-light.svg" width="72"><img src="R3-glint-light.svg" width="48"><img src="R3-glint-dark.svg" width="48"><img src="R3-glint-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R4</b> 작은 눈 + 반짝임</h3><p>R2 크기에 작은 점 하나</p>
+      <div class="pair"><img src="R4-glint-small-light.svg"><img src="R4-glint-small-dark.svg"></div>
+      <div class="win"><img src="R4-glint-small-light.svg"></div>
+      <div class="small"><img src="R4-glint-small-light.svg" width="72"><img src="R4-glint-small-light.svg" width="48"><img src="R4-glint-small-dark.svg" width="48"><img src="R4-glint-small-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R5</b> 세로 타원</h3><p>가로 : 세로 = 1 : φ, 넓이는 그대로</p>
+      <div class="pair"><img src="R5-oval-light.svg"><img src="R5-oval-dark.svg"></div>
+      <div class="win"><img src="R5-oval-light.svg"></div>
+      <div class="small"><img src="R5-oval-light.svg" width="72"><img src="R5-oval-light.svg" width="48"><img src="R5-oval-dark.svg" width="48"><img src="R5-oval-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R6</b> 세로 타원 + 반짝임</h3><p>R5에 작은 점 하나</p>
+      <div class="pair"><img src="R6-oval-glint-light.svg"><img src="R6-oval-glint-dark.svg"></div>
+      <div class="win"><img src="R6-oval-glint-light.svg"></div>
+      <div class="small"><img src="R6-oval-glint-light.svg" width="72"><img src="R6-oval-glint-light.svg" width="48"><img src="R6-oval-glint-dark.svg" width="48"><img src="R6-oval-glint-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R7</b> 반쯤 감은 눈</h3><p>윗부분을 평평하게 — 차분히 집중한 표정</p>
+      <div class="pair"><img src="R7-lid-light.svg"><img src="R7-lid-dark.svg"></div>
+      <div class="win"><img src="R7-lid-light.svg"></div>
+      <div class="small"><img src="R7-lid-light.svg" width="72"><img src="R7-lid-light.svg" width="48"><img src="R7-lid-dark.svg" width="48"><img src="R7-lid-dark.svg" width="72"></div></div>
+    <div class="card"><h3><b>R8</b> 웃는 눈</h3><p>위로 굽은 호 — 감고 웃는 표정</p>
+      <div class="pair"><img src="R8-smile-light.svg"><img src="R8-smile-dark.svg"></div>
+      <div class="win"><img src="R8-smile-light.svg"></div>
+      <div class="small"><img src="R8-smile-light.svg" width="72"><img src="R8-smile-light.svg" width="48"><img src="R8-smile-dark.svg" width="48"><img src="R8-smile-dark.svg" width="72"></div></div>
+  </div>
+</body></html>
