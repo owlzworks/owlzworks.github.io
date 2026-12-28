@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Rates — Jade Seal">
+  <title>Rates · Jade Seal</title>
+  <style>
+:root { color-scheme: light dark; --brand: #B8432F; --accent: #E0A526;
+  --bg:#F7F6FB; --fg:#1C1B1F; --muted:#6B6B72; --card:#FFFFFF; --line:#E7E4F0; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#121019; --fg:#E9E5F2; --muted:#A8A2B8; --card:#1B1827; --line:#2A2640; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--fg); line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"Plus Jakarta Sans","Segoe UI",Roboto,
+  "Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+.wrap { max-width:720px; margin:0 auto; padding:24px 20px 64px; }
+header.brand { display:flex; align-items:center; gap:10px; color:var(--brand); padding:8px 0 4px; }
+header.brand .name { font-size:22px; font-weight:800; letter-spacing:-.3px; color:var(--fg); }
+nav.bar { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 8px; }
+nav.bar a { font-size:13px; text-decoration:none; color:var(--brand);
+  border:1px solid var(--line); border-radius:999px; padding:6px 13px; background:var(--card); }
+nav.bar a.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+nav.bar .spacer { flex:1; }
+h1 { font-size:26px; margin:18px 0 4px; letter-spacing:-.4px; }
+.muted { color:var(--muted); font-size:13px; margin:0 0 18px; }
+.lead { font-size:16px; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:14px 16px; }
+h2 { font-size:18px; margin:30px 0 6px; }
+p, li { font-size:15px; }
+a { color:var(--brand); }
+footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:13px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+@media (max-width:520px) { .grid { grid-template-columns:1fr; } }
+.card { display:block; text-decoration:none; color:var(--fg); background:var(--card);
+  border:1px solid var(--line); border-radius:16px; padding:18px; }
+.card:hover { border-color:var(--brand); }
+.card .t { font-weight:700; font-size:16px; }
+.card .s { color:var(--muted); font-size:13px; margin-top:4px; }
+.hero { background:linear-gradient(135deg,#B8432F,#E0A526); color:#fff;
+  border-radius:20px; padding:26px 22px; margin-top:14px; }
+.hero .name { font-size:26px; font-weight:800; }
+.hero p { margin:6px 0 0; opacity:.95; }
+.table { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); margin:8px 0 18px; }
+table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+th, td { padding:7px 12px; text-align:right; white-space:nowrap; border-top:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; border-top:0; }
+th:first-child, td:first-child { text-align:left; }
+td.long { white-space:normal; text-align:left; }
+h3 { font-size:16px; margin:22px 0 4px; }
+.pill { display:inline-block; background:rgba(255,255,255,.18); border-radius:999px;
+  padding:3px 10px; font-size:12px; margin-top:12px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAIAAADajyQQAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAASKADAAQAAAABAAAASAAAAACQMUbvAAAz20lEQVRoBS27B3wdZ5U2/r7Ty+1dvVmWJbnLseMaJ7HTe0iHwAKBJSw1H2WB3YXwg91v6WVhF9g/JLAEsklIdxw7sZ047o6Lqq2uq3Z7mzt95v3OOH9Z1k++lubOeU97zvOcwf+X4liMaYQwBV8pBmOOomICJTK4YCIT/oum0Af/S2Psujwm/oQotQmo3c+vjfpXxgRZREXTvFisnckUR/JqXnMoynCw47jIJRRG8FumizEiLiEshXw8aY24guQ6NppYpjMqhQh2CHEQor0fJoaLKfg1+HAxclyCsUNhQpCLEHwl8DNX/roEcRiJGC6L4Oq6S6ouUl3vBxBBDPwYfFIffMVgHYbft10kMcTBuGIThiaUZ7crcFS0N0jWhi8x5P0lZXKqlD+XgZtnGCoaYDubg9t3t2/+uy3scCb97JnyUt1yaddBFCHewVjwXmAaoQnx88Tvdzmfo1Sx7tAs3JlnM2IQ4igMJyDwiJiOaeFYl5BcJxolO328VjMoB1NgF1yMgJlwOUJEjODOeYZYDnIItlzCXLkU/Cd9M2bBE+AoMAmOicIUeAiuHpZQ0o8dGnMC9otu47ogubnxb5j88OjiK+O1BVFwO0Py6rjcGxNWhq2UvOg67w2mjx6/7F+V2P74jUIh52RLNEMJDDjtyn1jxFCIZVBDzI0mXSHhKlVqKQ++wfCOLBwfBAuN5Di9/tHoqocTIm3VZwxw34p7Yl03hYrHy46FfBJNmy4Fdwy+ojBPYZHF4GfNwRXwOBwd2AtOAOffTrNwTnB5+KQpLwQY+ObKd41RJPmIEESxO1tflvhvvjjzTtGVrmru3dMRbw8KARZ+E94DPMZyjODnAm0B0hJ49+jlmdNTe775kL+ac5az4GfwGJw0WMUwiGdJU4Pj7yB8I1mcpIsleCfM8aRzu0wymuViTSGFi4ooueu/1RLrE5QJdfG1TPPN0ebdIfVitWmt2Lo1hLJ1SnN4BBfEDI11G5Udzxh4Iy/crnyl72E4MIyF4wKPUZBjiKEpgQPHYcnntq8XtFtWfPXNpafOlNmt7cFVscZmH0cRx3II/HG80PDcQRB877oI7jKwIjqxWJzYP3TDE48Kk++ztg7RA0HEMXAfxCeTVDMRVrtIQDNnadOiwZ/Icpp2hJt2R4yMytNE8FNuzRQDOH5TrHlvuOGaMHgiuivWcmPU3yI039Pa9kBXst/nk4i+pGoGrjrYgJj/IIk8q8CdiP4Qx4NhPANuhff3/MYyWGCxLJJQE6/e1fOp/xw7RYToNR2IRuD3aJCzwSqoA2CO9wUOioZMs3RHr5hqTleW6hTPXj4xxWj2rvu2csunOdYVeMLxmGVRMEIi7S7TZatLKDOCeB8VaODgdlFdD3SLTbc1tdyUBAOS2/zavFI8VGRiQTbCU7LoqIiL89IKPxZEbVaVupNNj22w50szJ0qmjSIRioXEtJGN4Zy8D/oejudpLDIkIGAejg9ykUWyiCMxKvR367/01NgFUQ6sb3R027WcSEQQ4UivOAqOyNSdSrqWGyrkRvKV2apW0mwN/Ig4RFp7E4KfNG0eiPSG/atiwYQtihWeMX1xim/EOGqb9aDU3xjbEvW1CXKMEcK0U9HMqYKVKyNTJZouJGizaI7/etZaMGrD1eyraVchvtVxRFNW0Zn+4WkaKh+PlYlC311NO3+1tXVbYuHQoqJDEYVbQ/hpyQ++iojYLyBwlKJjCyNZdrseXv2Hmv6TI/Py9g5LtV0HqrPT1hmCnIEiphe17IVsfakuJ6VIR9iXkjmZZcD1V8qUF52uSxMXyltTNLq6MbGlralbZJmZQTJ5EDlV0thUHacLF8rlac2q2b5GIbIrErw6JLSLlEx7zQeO3SbIJKVT9erZWmR7UlwZIlA1fDLmRByQ7IxFbIeJCk7NYFIR5ED04devf/7CuwXCePmG/yD5WEz5OdwcJCE/xXE4Xyf+RoH+3PUP/NNL5S1dUO9ti4BVxHHbVkahz8wfmytfLib6E6kNCTEseDfhgiVwMS99obZCVfZ6jeteKcvwu5bMkJ5U5Ia1m7e2d9DZA+7JF/NvG8Usbzs4uiUef6ibabkS1kKAKK5+Oa8MlY1ljQ9zfIvPMTDrE+T1KSrgN5aMhd9cwBJ0L9Lw4AY9W5faYosHpp1CVeyM7/vMoXzVhS4FzQ8qhXc+qoUKKo6GkS+IpJgrbFnx0qVMUeB5gbYMh/IcAFUUlWbLS4dnxZDQc1+fEBIYitgmNE/vw7MJPuAbiHICTRL6F3ReF/oMJQi1ivnG/ukLM8tbmsMf3vNA6y3bou532bMFm3CBXU10o9+FU2Zk9dBC+c2pxXeLjkM139PJNgW9i0DhEzjE+xErckk+dnsXMSlGFi9+9UBuqCJ1RabfzYhNPrU2XKxBN/cOCN6Vvov1jhwcaV8BCckGLKUcfk/3X49MXEIsGxRc6NaACxBWp8vZ9+aSGxrCVzXUVVOSODgVzzXwF0zyGj58Axe+8o1nrvcilCNDsZZfHdsWCV2e1bMSfX74aDLR1HLNZwTxpHjNWvaqFQiiGwmV318wxjKlCaOctmOb4oWx+tQzcwuvLiJdS9zcBcW1fGSGj0riyhTF8rRI+bokZbpmKSbf4FsYUTTAAHCS3t14PZm+i/mgHAKcwZbt9ehYK6LWMq8cX5oyRcbPEoh1ClcvFeqjuabru+iUXMvXYymfKHOeOXBGnjmeFd6HZ5WHeLxX4FoUZbvu3IuXv/Mh98sfFWlj9ZHTM04idG74YkOYad39VRReIEYBU6768qhbrpFEfPaFtGmzhctadU63LOhR0Oa4pTfS6aeHOZY2amjs304P//uZ8tHprsfXtT7Q3XpXz9KBmfx0nUCfhve/cissRvTdYL2HPCAzoN5g2/DgXHCtdS5rnL7kCg0ytIXqZKk6lE1d20EFOKNq+MNiJOlzoXPB8Vz58DIMMoumIBM11VaKWnWxWluoK4tq9vTSRzbYj92B3GJm40B4cqLxUn6ZyPLY5OjalD8S24SM406mXnthJPToQOa5ydKEZVoUpCfABchAyybakq4tao7mVqaUmeenC5PQuyg4Mm28aGV1vaAN/+6S4UJCeckOxkErphGhH+AFOFwvR+DfXhNDroYDlC1soV58UWHbQlpBzZ9aTGxrYcOiDdjAJfHWkNdWHa+PQaTBX1WxS/MKxKqwVOkw9Y1hcW9P2029vhsbl5cHc098VA5ilUDzN5a6129/4cUJM8DoLlucObHBnxSbWvQzx2snyv5rO7RZpXS+DPgUDt5LF4STK/nWHYHm62Kp7ZHQSinQyAs8Rqatg1EXK7mzubl9aU2/EvVXkAfAYs9dmGKCUJIRguLxQezAP6BM5M+469cyW9aQw6eX9YoeXZOQGn2QKhCWgo/jeOjILpyorrnVhQpXrPTIxrZOvHUHs6KBCgV0lJRQx0ZUGrPfz+6LODGf4bU+KCq20946vqVNVGuVS3P4cIBJlp76VNO/YI1VC+7CT89HbutuGKunTyvYhvN1IXa0BX0pq8vhGhcTQr3+1nta5Z6AWTELRzO5I/n8sFLXAKbRMB1gAB8e6PDyIsASRuKQxLvwekWF3IDE8CqFYSF00Pnizf6xX1RyshTqjel1yE0ChQTaHlQZpWxVJ4ptVuXBfnLzHqo7AZd0kO1AQHpwjbnSiWiBCcjI0qoFTYxBAYVcZVBtotGvP34Xm7ECz+zXD5worH3pre3dmzE9njtbKY1e4JOyP0TEZl94V4vQwJvZeuVccfFoPjPnLJ+tzf1twdcutT/U3vLx/pZPULX3y0vPTywcypTy0DchAL0kD3AuzwCkEiQYyBripCGBbAvDjMSwCF5hHLe7NTIZDcwFgpB2jtfKAEchLiAUL5Xac4tf26Z/61a0Y4Ub5eAYwBqkE3quRg3O0++csd56ZfSNv43uP6ScPG8Dxt20WSCAyhm6VHXeOlq7eRsbDrm71uGOMHvi2HL/xuud4ZP1KjbqqL5oxDeEer47ENrgo9SKL2bLnYxbNmtpk5UZi9DFBSd3OKOdXQ70JuRtrdHdLYl+n2BoKKcyBCdkb+ACr9H3CZIDxZBCqU7SuBo7BnLAuTzyh5mZtR2/OJShVkQN1QKfAsatZvVYLv/NXcZ37qb6mgiLYAxCs0X09nnn2becl/fj999mi2dk+RLbtkSvq/kG7Ng9TY37zuj1gN2/JYqQ89Qzyul32eF5qAu4OcG08ZX2zkCxlPJXp4lpAAqHSazx7mbfgFh7Z9pVFKHB5QM2th0hSDtQ22te7sEJKYt6/b3pcKvMwtnE2dDKYKCBF7MlVneg9SkWpu/m5SsTLLIV7G9GqQGokIiU3dCq4P/k6hcR74gsIA/Al9XJ8oPt9f/6e/HqHgA9blVxXz1l/v5v7uARKTQX3+qk7gg33NqY2JkKw2DdGRASMh+RuYjAbI2En9lfHarrQ4O69k70n3u7g3nf4cPGX46Ww0Gnv1P39+4QEguRvUJkZ1gIscblIkW5NOMiRWECBPtYwFPxW2JIdbKnVRivvfpHIYFy62fS/m4/18BhETMC8nXL1kw5k3WyOgWGSR80NZhUnBxiJRy5lhKiyKLZXw9WrZ6Uoli64Zrj+X/ern95px1NsbqO/nRA/d2fSGgy2WTHVSLsSAbXRCSJpS3iQt2E3gVdHSo2lE1AN5Dbu5LR8ycNdj7w8e5mmkFNPv76pmiH5f/JvopGVzfcsxczvHlp1MgiodPv6/dRjMM3sUKnAONN7qC6/FyO5EwmIWeOVeGycOFY2OuuhSIic/nI9jimdNpPOdkqTvnSp0qWRdEfkmTgPGAEhAoOwIWuEdok4g42H6efetdie+OFvO6MZX92o35Hl06z1PE55pM/qJ54T/jNmr7dLWHFJV+/lHslUztT0YMs3Q7GQcB5PRpDef2gRoF5MJZvTQbXR/1QmSCmAbLkTOfX8yVASRfPqa0bVjQV6eKLxzJnrdKpqjGr2AWDdSxz2pz/W2n5eI1xHaqmZS5oag3KE47HsCyTYpWC69plLdDASB0yzASIR/pU1VZRddGGqoglxg2wVtBPyWGOlREqGehIvdbtGBwDPIM2nPv5jfreVqOqo/84YP7mCGK48FdXxaICfSKnPLuoSHAkiBwrqqdK2nVx3xfawp0Sq3vgEkyDPPbGUMgM04M7HibhGXpWs//PaOZCVe/ws73B0F9+dXrjJzdQEoM0FrLdgEJfN7BqKDOklsFyjE504loZ1fMO5E1YROEImp/FFO/hU4JoZbQoNtG04HApETHAZtg0TNaJsJtskRN71zAD3VQqSjEMDaZXM+7giIUuKZdKXx7Qbuw0lyroK8+6b12SWxIxOLP1fh5CbrKqpis1ZFkaRYsMOJ7sz9bOlbUnOiN3JHwm+MYzyoNXHncE33mYAM1p9udGlsfrJhhpGFaoMTy7XCkvTNEBntEQ66NojopsRFyMctK2nCSRJuzrFNUTtWgzxDYVjKDsvMvKGBseUwQRAtVEm67yMcQ10GyCraV1j6tI3RCZ2dL3OkbFkdPmWejhgMV5luPS0+piWr0uRR67jlpIk7//k3tuPtjRGIG7E4jTzANPQ93fHHmwOTpU056dL+7L1osuJbFMyXG/eTl/uWb8Q3sE6BOve0FwemEJ32DFIV8bzQxW9BCNbomLj/ckhjgmFo0w1rDr5wXT5cOUmGDELWFnWaOFaqyHBDfHKBpcFQ+7BlsrKEt2AHoSj/W6h5YcE8ltolNUhM0JRF0h1RAOhDDzo+bI0Jm5etm0NBuwhQnMCEFygBF8jKlan90b4BjtK8865+ZDrTDPeeePfDQOMjQgzDeXy3+cXNoWke9Nhh5qjhzMVp9frMxbwCywv1uoLBj2P6+MRzhmrKK1isCLeWn8wwkADNW9MfnrPcl+mZ3SjKW65mttCCWYkkWJKUqKYGFdE2leibJnI2tEtjOBunacfXpyOW0YxvIdH+kXlnS+ahlDc7VlVy05cgqqti7uTFBBBnGMXdJkP+JFwhw6b9QrJnYBRTteFzYREDVqDRoBXtkpbO3lfvyUc2jc15QMFatVmB1DwbAAbBm4wnGbRW5/ppxp7382V+FKSxsl6pNt4UnVPJSrL7nUK1llwbBWy2wbT69s8Vz9bl55IZ37157Udang6zPLX8nWAMDt6oqxlToOylRVlf2s0CBQq27CXAy34TwtuFT/yC+H/Y1bb334xP98Lzc6d8fEe2e1eubmazokaxxCM9jGyLsSdJTx6CQs1i/Pwc1Vq4gpLBkeicXRBvC10DZpxAocy+LSaAFiOlOlfvGqlQoEUlif0WoVlwLDrlQBDyF1+8Vr48FPfPFz2zcPpOeXHvvCl3569MS6mG9NyNdm2+MGOZo1Jjj80pbODzi/M/nKv/enZjTrprcu3v7hjz46sGn8qZ9WlOrVnRLiVCHOcU1+qutqzbo+8+7FqXcR5QxZxaNdt97dHjv8zk/3T872yKfKN/1d+4tPHqng7alONrA7LvQHvNIEXdkXqB0rlEbqSp2xdMD4NG0AWJopd+W1Zpg+eJST8YRNYiyqaOjpt+s89j396OaNPJ3P1544PHZWs00KWYQAyIYD+1hzeGx0+OY7b+lPxVa2Ng6eQIMF5Y4v/ePgO4c35+bvdHVocU0SbwKPRchtDYGvnZ3s/+QXWvlDjzx4jyjJQGG85Ug7N9UID+xNErXvLRe2nPrtL5O9Uv+dK5PKBbfC45blymKreP23739EXtU9M//yf5dJX+PVTRx0TRGKEUeqFinrhuYs/nXaMGiArVB8aZwKrhstfCmPHmX42/3cfTHq9k6GGUhdMtH0VH10RPnpZ++8bk1LPZ2LcUy3X3glXYECc3tcloEtct2ugDg9m45uvzYYjM1PXh4+ejgo80uT4wM7djz27Sf7py+u5ZFxJTMZ4p4Mt/xpJpceuYi02qe++KXqyAX6zLtOX3D39mXcsbKC9hz5XfnCy/t488TOhyO+ZEJTE2xrJ6q9w9YmW1bpcnX/2ef2Hzzac+/3nwi1F4HyQxXXGio6w8tOFS8/N15bdqA1E4fiaJq5Zbj4kCvFRCJwNox20sqAen//6deml8uOI3FB4r8+6Vt87t1yAY4FdXQ1dcjcVN3Km06KZ20oSpi+DSlzP/t+4u8/f++997798ktzY0PIqD9w3109uK4RQwOrrhgGcOT6Rx/dlldOvHZg90P3xBtSZOzUEscOrFYg2S8N9Z35n3Nb7m3d9UhQnQybI2/nRg9rzTtqx/YlaAgQlFHGF/PowjTbuC45fXw46teokXF1OO8oDu0XjWzFKMNoBCUNyX4cDFH0vzIRjphykImvT6Qe6Zy6pfPLL88cO18EBsUw7O2N8fuDnGyZiXhoKVMxNGPcpYZr5oCP7fcLgJvgrhmGiZQyzntv+S5fuCEsXufnP9Lb0T1/2XzzVdc0vQnJG5E886RKwQ7FKgh/4//+e3jyovz28yctp2+nFYoJR19Wd91ntwbfUNNaeNNDNJeGjJcSUj1Xiq2mjECnv399b2x+z1cSrS2Ft39zpmNjj1Se0EsONF3okmJ7R302C7xPDLp5Gwq0IaZha1fqhr7UrQ1aQnn6vdH/+PmFpYwOCMu1ER/kZddCtTqA/6XlslLVWITiNAPjy6hi3g336tnlBTRAMhoIurmZnGoVELucK88VSjGejXKMDAKKN2ljmmXMybG7WPb2Le3cs78w0xO8QOUBXHMRZFdSbcKbv3qL4QN7PpYvvvj9mUtG05YgUUo9N/pRpRza5aT3nSou2dxg7v2DJpO6M9rdTplnGNkihiF3Rtg1u2NT5yhL5KGUADulY2bTvn9AzOyhM+f+84ejx89VHMP1up5F5JhI83hhpAowFs4cxhaephvD/mhBdRxnRDEMqAceyQZd0hNslkz35zPl9yp61XZoT0bzNIAUT+8KCx9pDskMvaADu4jDxBWzC1bWwQzlij4FuifuRrS5aW8gte6/Fkfrf/rOZ5oChqiji0fKXRsqoXt5a0q3ALbxu6KJA5Rp7Xmi9fQ7ky99r3LDA+1CdJBvamIHPoeitwTvGXEGz9o5R19A6jJhLs+89ofXxvedKeezBgzkcKdQI31xsWF1LH0kfWG+OF/VW0QmHvdBDQwFJb6ogpWTujWvGq2yYIPkhVDGdL80mhurmyBH7QwK2UplUzzQIVArZKHDJ4ah61H4nGL8bq7SyOEPNflvTEmIBthPEbduw1gHHHeQiXHo2NMv77p1dVNwEbwLtVpiDbrisBsjuJ3nqzMs5zBxunp4visoDc9mKupef4hC/giSmxHlR1KLoV0ojetaDvA3ogcJeX9Sr+QNiBjgsSG4Im2BRHfYsdz8xWxRMZDh3NASpRxXlgWaYk7nlXfLho3pBHavjvohLKFIfmeqeLqiizQFn9/rDGXDiRue/Dcr2ZIl9JKi5muKoaqrZSbAs3/L1N8paQEOr49Lul86Nj++evOaWJeMAtcY6upLh/5y/eMhORoYPDJz5K/1oeO2RaPgCvb8s2X3xHzyrhUUT7uTyom3zDlt68Z71viEnLswhZRzGNVqL/6kNOraBpISbrCJ0L5VDUpOg8yGROAkJrkqEkzKFEvlhvNAQIPoeiJdRpa7KQ4UP8w2zBvzhXN1R+K5sWL5lkQwwrP7i/p/L1RB0IDa1efjPtEa0jS98Y4P7br17v7rr41fewMZ2L7U3nfE4mYHL3QEpbRhLlnW9e2hMk9P5Ec37Vjt770pNyYPvXhocXRKA0FgduTMc8b6Zuip6P0T5OgLOlGMnfc0M1ftRpnB6pxhAFI6uJQ5PFtt3dCyinazBadU0CZybIiOrHUDHS4jE5qP+cEkj7Dysf4GeAEbplPJaaGlckujtFh1gQzedynzxlzhclk7na28OF+iZR/A6kXVTJcrO5Phf50pF2xQi72uvSPE745KzTQZO3/BbWqWo7FQMJBoauzs23h5amLj9PshkXu/pvOM29fgn1EWE/H86us2Dh/g00ffWrEntePh5fzxC9OHjd4kUhAqUjjagdZeS13/8Z3itV8nxik8OlQw+N/+2l5hSrcH0MiJ8VrnhsZWxc1kuXbOt0Nm49jKubUxxMBkYVo2NV3rV0mnRYF2roJjWHz7V9uffCYthHhbteS4fCFXH6zmLduK+X3NDG2YVtQvPzs/P2PjKg9SIIY2BQeU5Fg4JRgOrlOXMz/4+kL7Sqq7DzU2z+eK8df+uLMx9GpOAZqrJUQulmd9Yu763cnBt/NYqO/6xkcwHiSjZ3slk+8fCOy+cUWvJgVqMH4gIYWolJt7mwwdwBZfNGL9LfPvLtTQBL61m3v+qbNdv9zh36qieITkR7Xz45WTWM8zjFLTVo1XHzPEDbyQEOgQD0Iw4b+y6oel+UUVy1EGyHEvSjEd8vsVVUlGIoqqiYIAxdAvy9MWCXIgw3okPkAZyRNH6XnVPF5SZ3TTnTkaP/pev49b7WPDwGBSuEbsmM/pb8Wr+0BLwZq7olZNXPOYAFXEXXpWO1W8XNvS941fiD4dFZ8hWoWoY4j4SfEEypecWTS+6K8WqtduQ1s49Jenan3z4WZlPj23pf+6TrL0J+fMlD6mgroGtCezeaTyWRRsBpaeIwJv0XGR/8iGo93G77+16E/4oZwAieEYtsBwhmnIgsBxbKla9cs+13V8ogQWuuArT4LwPqAH/Gmu8Kt0ueiRRfCqxznLtLkrzH+hnWn20zlidyed7VdHVu7aSyrPHT8c6b0mg+wacUo4N5seolruL4n2v7gXFpzlcXvZoEXHLUFqo3wajZ1Dk4XaXU8E+BqTH3JWrXOHjlhdiKqXLeS8R5bOgsCLWSxGsZzEzJfoSIgmfs5OdPiBmOYfuGrIXnryu684Ab+3PmCD3GyDKE9fMawtlcoVi5bttQX4+sF8DCEIn1BOgV7+w1y+CkQEAwO1BzkA4MBFwL53q2ZlIvfF7lAR1a/b6Ft586eY5gedsmoeyAYTc2RJQeICCosunfflL7vmNAp/nxqw8ezv5l+Zrml8IU8AHcir19zzsa2R5Bv6q5cKywQm6OlktRpmfOfPrNu7kvMJIEf5mmFFhQCJR39KFFPNYvPHNmcfXUfdvfJiZvZbP96frnioC0hsUzHrywquQ2+zmxJxVdeWcjlR4P2Sr65rUOg9N4HgC00dCFPTrNmOJFyRb+BFaNwM4FEo0djPUQ5DJrRyIo6aQlpEuiQ0lAkq5oZIY3CQlg1UyuOijpxY/oSGmWZxs2QPjmAcF6PF8K7+tvu3r7p3U/febpFZcIbOO5fr75xGTot8/x+/t+4R4kw99/4Bufu2B+mOHjpi2rO5+skys/LRTez9655emGrGOfNw+kd/fL8KeMSjGoFJM/Tlols0GFYKBn1lRV0uFCGZTAvqn6sZhl+SwB6gUlnEwCuW7cgi4BmPsQFLWYYGVp3BBCR5mXWbw7SfczpSTFefJDcKhA0g8+OM8hNlzAoWgVS7mt7w+WivgPqfnnvndfrg36Rt32L9p7iyvzQ8ycxO0W1+q1RjtLxxyc4t4MtZ9Nkn+FgDg0p44Gph5ldvpi/f1R49r717snpe0fOIWX5s/c//dqQrzuAa9+vnRmAFwA992DIAc63u6e28YU1Xs5hgLzP6RCW3/P64/Mpx69iQUVF0kJEgg2DRwzINkNMh0ThAjJBXcCZgmEfmMQLj7aSAcp/y4844aQyh9RvZhh23WJVm+72So7+e7A0WxkyhGKDv2ga8ASqXEmtjqB6aPl3rbXty8mAtEKPkdjp71GrMLrt1ZLBoaRy/cx4GS8zPl+1D/wj5Z1yyKKDnZl9006fVGUgRDFlBn6sXRd4Ddf/90gTLMiJkS6a8Ptbyra9/8+GP3rgpdta//CxTvADrUh3NePvO0Edu8W9dSV2aNaaWbEkEUZM2YAby6oT38f+XiyscW0BkgyIOiwTKYVQiA2uY1Sv1xk3rtctBREL8mnu51dFQz3nayhkZWoxdtE5NlM8rbMAM9LbXSuz8kbKy5Hi6CSHjpxBPUF1B54+hrAq7AqhcxoDfQlV7esSdn3YuGV07bg1x1SUC8oOJQOXDqx9ee22P8NbxHBw1U9XN+eIt29d+88ePDA3NvvSHZ06/n8/rAdOFyc2VRLuzCe/dwn9oB8sb1c/9pHpgMBryiWAYuAvqo24YwG9BvkHaRQEiijgVcIGMiQVcR7NXdZKrHrkB8KY+VPbtrRGrisS9hO6hcN6tCM7cUP3CU+ULMyjJtN7dQiU2ufUFdOyUOmleHMYXBkmyCfsTfFO/HJWV7AXDJ6MD5zGzxF8flmfG1Ms3XvfYzznn7EljHhkF164SundzdHKqqmuEZOtWRkn42Acfat//xvD5I+NnhqgC1crLSdEXYYWw5Qbnlvk33jP/dKC6dz3e2WD89SRNs+BjrzXDlhIUD4GHHQ+YWRm/BCoaifvImi5q5y625ypJsGv+xoTt7HKdKRY/j3JDiDuHxB0IPYIFmUrKQj8lryoTyqlPctTiCMnPTOwzx6chOdCmdWjlANd5dSDSBvQ7btzsC7cI6XHLd1JgelqEgciFi+OtO68KJ/PYBE3VcRTC1Ap6qeIwRZWq6SGBNEmuUlyxpZ3+6+DpCpZ5WNMBNhCUT4hbqARBmeH4bT0k4RYR6/bE1EvlgGubDMsAFvFiEYoJhl+DrQoYc0DKIPML5lpD6Ny2kQy0I3u2fn6EjRKS190hQvfl8YZ5xIwh60uoPoGcDWz03tieOnEFt7LWmD4S2vNMR4zmOdB5bEr0ge7iqKyVrpQuFs2CPjfqRm9UB77iU0rmpmDh5KvZto/67ErBLDkW1L9ijeCawRp2e8Dd3iTe9Zlv8trMT3+z/91FCUQmoOGBw4KqfWV3w5MaUnHnO4+J/JwDQ8fOVc7pg3XY+wJaq27oPkkCykYGvhVWARGBvbfWOGluopfG1Ij/fPD6nZj/uJL9dSRZtc9ZVAmhOgypEtaeI2MniF7G8gQlySh4FQreQsU7xbhf2hxHaNHJXDamK/pwpT69XJmvKWWiaAjeAKgU2D259NmLsTpbLtDpvVlECZgyaR5xfmjpmo10JyU7t3YHPvyt3wh4/vT+6auu6bmaUV1KL6hkuchMLaD0gqVoIDbY3/h0tDVVV2pCJasdHCd1XfF8yXAQjiyQBDQNOqKXrt4un6tUzEiru3FPQmjqcqqjRL66kFNiuIAMH7XjAdQex3ge0Qu4bZ3z6jGz4uAWxHaOMMYwcn+GfPeqWVQ/8aYyk69mtHIFlSoo2CnIDS6ZMGFB0StzbwsPtvrpBGpSuKeOTowv3t69EdGNkLS6BwUDjLs2Gbz/Gz8KtFS0o//bH5tea+Ukn0WDciYIiJN0MTmtJA6c5IFxvHH9jFuyfc2BH+9zz+gsE9JtxdZNQ+Jhn4UKiAJM0zB6gvYOjS0ZsLt6E0tLidHXFaUyYluf5Vmqf0fW7RlAHReQOe8OFgksY7ZE8aoA9XbBGaxrwyrdyUirQYR+J//afG0yf3kWKaon4azdRXWsplDeLvN4ahIZFtkg8QwsY7LEYNDWau2N3y11/3I7bR9GugX6PPJR/MMfuTOWeto4sr8+YQHFzodBvIAmTREDdB+Ll9Xe1ELv53YgSnSHLlIy++Yp/MtjVGxNuDJWdGsG5JYs8vAJQejtXGFi2Fo8aG7f0Tw2LJTq3Ia7b075SW5k6OTIZQqEdKFMVUvmjO1OUnA1VFNxgwClF2ZzGIicjGt3cZSfWHUjnUM1GGAc1NCBm5Nk8pCqaaitDfWtxYdHUQrkd1j0dInDkW5BeuPAybkzVFMmbczbjK5Yd93VuinwIprIUUDT0UzVRDMFZBUpSaISETYWDbJ+CclhxIWJskQFgxeHqo//IiutjsNOo6vCQiuWBTEge5XGA5AOQEkrLlhbNwRnxlw62Xnvl+7Eb7yFpufnl2tc85JbKlighyQkbBI66jJrJGtIBTlevL3NnnSNsxARjlNicZJWS0YuhzgONa/EbS2otIBcCUPZhTpl1xALngYEAKKAgyGfDZvqU7V3980/2EdpeZuJ0uQjW0p6buHUOfqNd8jonDuVQ+k6sTgoG66PM1uT6oY+6Zpr6c0755qkwvQi+9MX8MD13aH2wNKSeuTAfECU4+EwlAyY65S6CkSGRDutMcyxvsWC9LEHd6Hf/tldLlICv5RTpJ45t2ZZk6RO0+IKEZaTiUXpGYfK1/g+m10btQo+d0KhI5JrUrbuAAs48HA4blWKk05ZoRobgAyC7QRy/CJCBTbeAEUEViUJz+Ky627g2f9+Z/nu9SGM68w9e4J2JvPVP6ORSdvHobyJJhWK74kH47BmDdyWPVg2zh+395+buvodbeO1rVNFWevhNENfmq9NHJjhXKY5mYD2pRpGTVEgu6Awwt5BU4p9f7B49yO7qf89aM9kAFMDLz5fKK3g6kycomZc55yiqw7TKRnn61wbz4Rp85LKJCp0I+PMYSrAWypUbSfVzzYE7dm3QIX1ZERYToGNhtFLaHSOXMXCgAeQ1iNlWR7DajVQg9SkMleJNAk0E0KV1w8oVoX0NeCZCjmbowIDKTEuwwwG7UuMCu3rkxtWBUN+caroPHu5SizDtR1YbFg+s2zO6Ks62gCI1er1uqZegVWg1wBRX+XEpkJB7M6XzaFZwJRQme2aMZ7Nb5ehiRBpm0jyPCpV3YsaW0fsyigyXDbujToMdnCQpfw+t+JtrCeijp2uqSYKh3DQj46dgO0tWKeEdRV6DeAfaCoOqptuTAINwls16TLI0JTekWTpc5fNNQ14RQjW+tD+OcT0JaQGn6M7osyG2iM7rop8Zhd7c6e+OVnb1mz4RWqiBCockx/OmxdqK1pawJhyTdF0T5q1DUAezrre4Kc/d1tOZdn52g7Yr66osJrqms7By0vPTOXSeRxMUE0DEnPVBrzqU3R7krZmrLRGtQhUSnBrhCqpdDyEVzS483phMAfqXjJOYLOfY1E2iy0LdXYgBEPFpLgGdmH9ngBRUtywD1dqhLEp03UuhujtqwQaGuqJeWBy3ZxCRll/qCcS8fErVoalxtDDA+jv1xszBfe1S/jcMrW9Bd3UC3Qif+SNLD2kNsUSdUOr1BVVNSzb7O0NfvyTa5/41u5PfPG22fHCv3ztr7c2RtfwrA5Q0rD/eHHmec357LbePWxq4bx04ERdFHLJFTqObsJJyI+McbFmTdTxIgQqxi3tpLGXXlguDOeW00hVvbU8RQWti7S3Ilg8nJil+mb90C0jAUrVUd1wIgEM7mdB5EPoLOfu2CgxjCfz0y/NUJaqr72jeee2Np1xx7Lqdc3aTa32F1/nKxb1+S3u0Vmswwymo+HX09SgLclitlzSDTgge8NA5P5Hulv6o0VNbYlPz7w//I2vHGvqbSa65cWzQxYr2pAk/+KG9W2wG2Lb/XHfuQXx25+4eM3e4+t3HG9ZYXS283Kb7C7xuKqTtnU40YzoDixdDiVQtQRaOyispLkFSQ1+rr1xeTHLv2gkMKuysG9JVeq2p0QAdLgysHMIWxVL0ywGNhwgioA7ve+BgRse6HtzZGFkpgY7LHd02f/2Lgtgb23MuqvTuq2HOT2o3//1/PmLLuDHXElVNb2lVbz9w6sTfZFjWXXsxanHN+pSo/3P/zSz996NXT2h+R+fdRpgMxidNuzHdq5uK1QM2GkCbOY6+zKle27fvYOj1QPF888XDsYzW++or7k2iEJXIQFoXbiffhR7r2kzkkNIlIjQGsErdyM6Pvvi0f3/U7uzElk0nfYAQ2xcVElrwqNW6rbbQNO0TaDjwFnAMjw8FMF9+avX+VcEfn9oPCVaD68C1QPBTqCI7e/ssjUTf/g5ev5CZvZkQakhw7SZIAf327cjvv627lHLfe9CHojV/oBx9wr11AljbIH9z792/vKHJ87l65btKpadSIbXaprmbZ7BQx7o7fliqqftwyHJzBSpoNgbbpktxl/60eypg+WNA2NJWLtOJaUNMt3UQVcPRaMsCvW40asxW7WOvnDo1VxTNlC3kQojHaiwJlQOohrUbM4drdg2rC87LkU5rGUxvSti//KV6y4pld/sH/rsOv2WLpAlcKMfqTY9EqWhRcQlfCnHPrQn0LK2/vmfFpneJBfgYs2B8Or4SAFYCo8qdQzzoQGNYanf/G/p4fviUuHU8NHp90puuqaFBXYAdsxg+w7gCTxaY9mTmL4/LGlLBVgegsdRwNqmAPfQivYfvHf5xvDKcJK3lxYyh79W7fS3X9+QmTWLL5Zi7nMgDyRvaaD69HNHzTpDrY1wELbzVRu+DqfdZdvJEuIj5E1VDUUF3nTpIwc/vW947g8HJx5frd7Rab4wKY4X0dFZalODfXWbo1v4hTH6C5vV9VLtY0/mUX9rtDvsj/uCnSFDA5AB1JsLx7ZCUv/hKiOfd37yp+K373f9xfzv9jlUmQXt/OqwD0ZgMAl+EjrRkmrwPrHTgSVpT7yFV4CxhcsUQOXQzZta4nTd5h3Yc4tceGf2b89k9feZTjeWdBtOXawfGZn76HdD0wL3ykjdylmFGmyNgWLsFYyTjt6ImVFDfz/qPnZDQC47zLf/cvrEpQKQine0mSfnGZkmj6y1vvG28KEXxKiM1yWcx/uqsEC558tZtbOpbVPKqJtyVDRhtRju64OVG9O9sc9iffSht5WI4LTwOkwBgCj2hH2nC8p00mgQWc4jKcA6IIxJNyJa3YBu601vV9wI48BiTU/xvFXSYRsLXoMZsEuKnEvXb+hvg5+EZzBYh5st8mJO+tTnQjvvDD3zs/SJU3luqrYBs4vEOYOthRBO7Q78bKcvBo9YZIETKy1/d5O5OmYmBXJjmz1RR+kSdXqZmS7jr3XVH1ujwSMG9/1TfhIHV+9usVR45ISD8g3HBEetKwYncj7a3tEMYJw5eFIN+aE2ARaDCdpSQK0UuT+m8090JKumLfIwjsLaAjxgYXsPXXkrp/Dp6YbAAU1X1N6wpKsmhCa4EriwQkULs7DCAdsmDhTu6bIWWZ9g6kHnrUrv2uCTv1ybuVx67aVstoxht2+XZLYJZjttwhZvpmhbKmL+uK0wrbGvLspPTdLN0NEx+l+gpFz0H9cpNzYrkISf/mHpwCgZ+Hg7AA5v8gTal6LMulnLK7wPlv6oLp/ZEnTNmnN6WO/rYIH4B5Kqt5U6dFb9p87o99P5Qz5xR1iu1KF9MzAAwFt4zvb0HbDMy7GK7Wim3S5wgODgZXgJtJvZitrMcaoKxwg6JDpVrH/y5tUIKfBMAQE1tDeYjFEf3w4bWjzqkMm52sKhPIjUjgO7WrBFipjfTvp/e0nOazCNAm9GrQg6t7YZD/XqrSKsKrHfear25/21jj3tjMgAgADECb2hnq/X8wot0KJfUE2nP2x52mfams87jW2yVnLqmfoNq+jfuOa8bt8b8f1gajnU3dQj89W6WddBgmJ4GN3APC/JgHTA01V1TUCEjV4Hcg5ehR1lx6nqVn/Ypxg2kBMvz+YDa+UdOyRnCs6aUmY0albzdwmcSPTZAjpdkLohchhlwtJV6CaUZ9sPB6GFe/VpXcT+9KrqroTu5yAWoGkzfz2s//sfy6BwiwCyYDBDxLbc6rJigBqIUCACsA9UXacvCosJ7syMplp4ukBdGqwEBbS+kdq6Dv9+qPKPLeHdfvHr4wvfaE9t8IsARDQQd66ou96kjT2oTllOe1AC4AU5B1cG05bqOmBQb0Ua4YPZypt27dd/18nNpWHzFwRiXUMqSGILaqiRBnVHGa+Dzh5K0gE/qhbhmS0CDzR6Mjok+20t2pOrS0FAlLCOadMuTV2cIv/n1yVIZLkVuFPvgUtLc6rLNUsHdZbAIy28zMPxAquYNBUyrabTAFlxzuZOp+mbVjp6yf723cwNI/pfC8qDMRANqSenl+5LhG+LAt70njmEAAPnew6CaQCjTFUDbgscCRe3ocLAk080O1cz9+Wqg3z9yY9FG+YqWpkBX4sSDToJeMbQUTlvh4LQbXB9ySnOu34ZiRxSK96jmAwshW2IGd/ryUOKPjMpncywyxquWej829lM3haiIhvgQLaF/bHKQs17dMfzJvJHJYgay3TdsgJPlbgiKVRhkAUNgn5+XLiuo+aYVGfE/fGjzOO/rcG+EcwlEAY/SmffKNRujga3RaQYTcOjcmDZB+URHhywgcLFsGXj7stUFi27RhNFcjZt5P9rSzRYttITts9PB4M0x6OARBUtB2yDbWalinwiiCe4UkUlGM1hTRvmfgOULRp/qr02WWO/etY/nPcCHBb/tUWlnK4D2uITsBeIjZqpFjUoHl55BzE6DMuJXnNSS7pkWDyAJIJ0Ayz15PKTFfG1y9qtK93JCeemDuoHH2a+9ueaU4E9f4h33NiszUnany8zDQwHOdLAswAgRAz7eKRi2TOKMUPMzfe3PbBNiixkOinKb6BC2siVHbWKannHDYISAHIXAuYcFATL9JISVnlB0wNRCEj3Gmydel2TYqDKt0rk88fk0QISAU16sxMqzVW8HgNaSQBEBgyai1ffr4QN7FNKwFwTDPkGTwbDkjuMkBA/MNt7/A2cC8/84oKvW6yEBDw+5d63huY+Rn/x/4PwQdd0oW/upTIKen0S5SL8Ocg22OIFlOC9radjPHCt/1ePtq3Z2wXjm3usWr6oFUtOrURsDZkmPJ6C8hYgKdfkSUjGSxkC4gjUULgvqKbQEuDNwTywCkz7fxayz9NbLkBJAAAAAElFTkSuQmCC" width="36" height="36" alt="" style="border-radius:9px"><span class="name">Jade Seal</span></header>
+  <nav class="bar">
+    <a href="index.html">← Home</a>
+    <a class="" href="privacy_en.html">Privacy Policy</a>
+    <a class="" href="terms_en.html">Terms of Service</a>
+    <a class="" href="delete_en.html">Delete your account</a>
+    <a class="active" href="odds_en.html">Rates</a>
+    <span class="spacer"></span>
+    <a class="active" href="odds_en.html">English</a>
+    <a class="" href="odds_ko.html">한국어</a>
+  </nav>
+    <h1>Rates</h1>
+    <p class="muted">Last updated: December 28, 2026</p>
+    <p class="lead">Rates for everything random in Jade Seal that uses goods you can buy: gold, recruit orders, ink, meridian pills and tactic books. They match the Rates screen in the game. We give notice before any change.</p>
+    <h2 id="recruit">Recruit</h2>
+    <p>Without a famed general, the rate rises from pull 90 and pull 100 is guaranteed. The count restarts when one appears.</p>
+    <p>A 5★ or better always appears within 10 pulls.</p>
+    <p>Standard and Pickup are counted apart. Pickup generals change every Monday at 00:00 KST, one per faction, and you choose one as the target. See the recruit screen for this week.</p>
+    <h3>Rates by pull count</h3>
+    <div class="table"><table><thead><tr><th>Since famed</th><th>Famed</th><th>5★</th><th>4★</th><th>3★</th></tr></thead><tbody>
+<tr><td>No. 1–89</td><td>0.6%</td><td>14.4%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 90</td><td>1.9636%</td><td>13.0364%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 91</td><td>3.3273%</td><td>11.6727%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 92</td><td>4.6909%</td><td>10.3091%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 93</td><td>6.0545%</td><td>8.9455%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 94</td><td>7.4182%</td><td>7.5818%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 95</td><td>8.7818%</td><td>6.2182%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 96</td><td>10.1455%</td><td>4.8545%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 97</td><td>11.5091%</td><td>3.4909%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 98</td><td>12.8727%</td><td>2.1273%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 99</td><td>14.2364%</td><td>0.7636%</td><td>20%</td><td>65%</td></tr>
+<tr><td>No. 100</td><td>100%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+</tbody></table></div>
+    <h3>Rates when a 5★ is guaranteed</h3>
+    <p class="muted">This is pull 10 in a row without a 5★ or better.</p>
+    <div class="table"><table><thead><tr><th>Since famed</th><th>Famed</th><th>5★</th></tr></thead><tbody>
+<tr><td>No. 1–89</td><td>4%</td><td>96%</td></tr>
+<tr><td>No. 90</td><td>13.0909%</td><td>86.9091%</td></tr>
+<tr><td>No. 91</td><td>22.1818%</td><td>77.8182%</td></tr>
+<tr><td>No. 92</td><td>31.2727%</td><td>68.7273%</td></tr>
+<tr><td>No. 93</td><td>40.3636%</td><td>59.6364%</td></tr>
+<tr><td>No. 94</td><td>49.4545%</td><td>50.5455%</td></tr>
+<tr><td>No. 95</td><td>58.5455%</td><td>41.4545%</td></tr>
+<tr><td>No. 96</td><td>67.6364%</td><td>32.3636%</td></tr>
+<tr><td>No. 97</td><td>76.7273%</td><td>23.2727%</td></tr>
+<tr><td>No. 98</td><td>85.8182%</td><td>14.1818%</td></tr>
+<tr><td>No. 99</td><td>94.9091%</td><td>5.0909%</td></tr>
+<tr><td>No. 100</td><td>100%</td><td>0%</td></tr>
+</tbody></table></div>
+    <h3>Rate of one general by pull count</h3>
+    <div class="table"><table><thead><tr><th>Since famed</th><th>Standard Famed</th><th>5★</th><th>4★</th><th>3★</th><th>Target</th><th>Other pickup</th><th>Other famed</th></tr></thead><tbody>
+<tr><td>No. 1–89</td><td>0.03%</td><td>0.9%</td><td>2.5%</td><td>8.125%</td><td>0.1421%</td><td>0.04737%</td><td>0.01579%</td></tr>
+<tr><td>No. 90</td><td>0.09818%</td><td>0.8148%</td><td>2.5%</td><td>8.125%</td><td>0.4651%</td><td>0.155%</td><td>0.05167%</td></tr>
+<tr><td>No. 91</td><td>0.1664%</td><td>0.7295%</td><td>2.5%</td><td>8.125%</td><td>0.788%</td><td>0.2627%</td><td>0.08756%</td></tr>
+<tr><td>No. 92</td><td>0.2345%</td><td>0.6443%</td><td>2.5%</td><td>8.125%</td><td>1.111%</td><td>0.3703%</td><td>0.1234%</td></tr>
+<tr><td>No. 93</td><td>0.3027%</td><td>0.5591%</td><td>2.5%</td><td>8.125%</td><td>1.434%</td><td>0.478%</td><td>0.1593%</td></tr>
+<tr><td>No. 94</td><td>0.3709%</td><td>0.4739%</td><td>2.5%</td><td>8.125%</td><td>1.7569%</td><td>0.5856%</td><td>0.1952%</td></tr>
+<tr><td>No. 95</td><td>0.4391%</td><td>0.3886%</td><td>2.5%</td><td>8.125%</td><td>2.0799%</td><td>0.6933%</td><td>0.2311%</td></tr>
+<tr><td>No. 96</td><td>0.5073%</td><td>0.3034%</td><td>2.5%</td><td>8.125%</td><td>2.4029%</td><td>0.801%</td><td>0.267%</td></tr>
+<tr><td>No. 97</td><td>0.5755%</td><td>0.2182%</td><td>2.5%</td><td>8.125%</td><td>2.7258%</td><td>0.9086%</td><td>0.3029%</td></tr>
+<tr><td>No. 98</td><td>0.6436%</td><td>0.133%</td><td>2.5%</td><td>8.125%</td><td>3.0488%</td><td>1.0163%</td><td>0.3388%</td></tr>
+<tr><td>No. 99</td><td>0.7118%</td><td>0.04773%</td><td>2.5%</td><td>8.125%</td><td>3.3718%</td><td>1.1239%</td><td>0.3746%</td></tr>
+<tr><td>No. 100</td><td>5%</td><td>0%</td><td>0%</td><td>0%</td><td>23.6842%</td><td>7.8947%</td><td>2.6316%</td></tr>
+</tbody></table></div>
+    <h3>Rate of one general when a 5★ is guaranteed</h3>
+    <div class="table"><table><thead><tr><th>Since famed</th><th>Standard Famed</th><th>5★</th><th>Target</th><th>Other pickup</th><th>Other famed</th></tr></thead><tbody>
+<tr><td>No. 1–89</td><td>0.2%</td><td>6%</td><td>0.9474%</td><td>0.3158%</td><td>0.1053%</td></tr>
+<tr><td>No. 90</td><td>0.6545%</td><td>5.4318%</td><td>3.1005%</td><td>1.0335%</td><td>0.3445%</td></tr>
+<tr><td>No. 91</td><td>1.1091%</td><td>4.8636%</td><td>5.2536%</td><td>1.7512%</td><td>0.5837%</td></tr>
+<tr><td>No. 92</td><td>1.5636%</td><td>4.2955%</td><td>7.4067%</td><td>2.4689%</td><td>0.823%</td></tr>
+<tr><td>No. 93</td><td>2.0182%</td><td>3.7273%</td><td>9.5598%</td><td>3.1866%</td><td>1.0622%</td></tr>
+<tr><td>No. 94</td><td>2.4727%</td><td>3.1591%</td><td>11.7129%</td><td>3.9043%</td><td>1.3014%</td></tr>
+<tr><td>No. 95</td><td>2.9273%</td><td>2.5909%</td><td>13.866%</td><td>4.622%</td><td>1.5407%</td></tr>
+<tr><td>No. 96</td><td>3.3818%</td><td>2.0227%</td><td>16.0191%</td><td>5.3397%</td><td>1.7799%</td></tr>
+<tr><td>No. 97</td><td>3.8364%</td><td>1.4545%</td><td>18.1722%</td><td>6.0574%</td><td>2.0191%</td></tr>
+<tr><td>No. 98</td><td>4.2909%</td><td>0.8864%</td><td>20.3254%</td><td>6.7751%</td><td>2.2584%</td></tr>
+<tr><td>No. 99</td><td>4.7455%</td><td>0.3182%</td><td>22.4785%</td><td>7.4928%</td><td>2.4976%</td></tr>
+<tr><td>No. 100</td><td>5%</td><td>0%</td><td>23.6842%</td><td>7.8947%</td><td>2.6316%</td></tr>
+</tbody></table></div>
+    <h3>Share of each general within a grade</h3>
+    <p class="muted">Rate of one general = rate of the grade on that pull × share of one general</p>
+    <div class="table"><table><thead><tr><th>Recruit</th><th>Grade</th><th>Generals</th><th>Share each</th></tr></thead><tbody>
+<tr><td>Standard</td><td>Famed</td><td>20</td><td>5%</td></tr>
+<tr><td>Both</td><td>5★</td><td>16</td><td>6.25%</td></tr>
+<tr><td>Both</td><td>4★</td><td>8</td><td>12.5%</td></tr>
+<tr><td>Both</td><td>3★</td><td>8</td><td>12.5%</td></tr>
+<tr><td>Pickup</td><td>Target</td><td>1</td><td>23.6842%</td></tr>
+<tr><td>Pickup</td><td>Other pickup</td><td>3</td><td>7.8947%</td></tr>
+<tr><td>Pickup</td><td>Other famed</td><td>20</td><td>2.6316%</td></tr>
+</tbody></table></div>
+    <h3>Point exchange</h3>
+    <div class="table"><table><thead><tr><th>Faction</th><th>Famed</th><th>5★</th></tr></thead><tbody>
+<tr><td>Wei</td><td>1.732% × 5</td><td>22.835% × 4</td></tr>
+<tr><td>Shu</td><td>1.732% × 5</td><td>22.835% × 4</td></tr>
+<tr><td>Wu</td><td>1.732% × 5</td><td>22.835% × 4</td></tr>
+<tr><td>Warlords</td><td>1.732% × 5</td><td>22.835% × 4</td></tr>
+</tbody></table></div>
+    <h3>Generals by grade</h3>
+    <div class="table"><table><thead><tr><th>Grade</th><th>Generals</th></tr></thead><tbody>
+<tr><td>Famed</td><td class=long>Cao Cao, Zhang Liao, Xiahou Dun, Xu Chu, Xiahou Yuan, Guan Yu, Zhao Yun, Liu Bei, Zhang Fei, Huang Zhong, Sun Ce, Zhou Yu, Sun Quan, Sun Jian, Taishi Ci, Lu Bu, Zhang Jiao, Yuan Shao, Dong Zhuo, Chen Gong</td></tr>
+<tr><td>Pickup only</td><td class=long>Zhuge Liang, Sima Yi, Lu Xun, Diao Chan, Ma Chao, Dian Wei, Gan Ning, Gao Shun</td></tr>
+<tr><td>5★</td><td class=long>Xun Yu, Xu Huang, Zhang He, Cao Ren, Pang Tong, Wei Yan, Jiang Wei, Guan Ping, Lu Meng, Huang Gai, Lu Su, Zhou Tai, Meng Huo, Gongsun Zan, Zhurong, Yan Liang</td></tr>
+<tr><td>4★</td><td class=long>Yu Jin, Cao Hong, Ma Dai, Wang Ping, Cheng Pu, Ding Feng, Hua Xiong, Wen Chou</td></tr>
+<tr><td>3★</td><td class=long>Yue Jin, Li Dian, Zhou Cang, Liao Hua, Han Dang, Jiang Qin, Yuan Shu, Zhang Xiu</td></tr>
+</tbody></table></div>
+    <h2 id="seal">Seal</h2>
+    <p>Higher seal levels bring better quality more often. Your level is marked in gold.</p>
+    <h3>What one stamp brings</h3>
+    <p class="muted">The very first 3 stamps bring set relics.</p>
+    <div class="table"><table><thead><tr><th>What</th><th>How many</th><th>Rates</th></tr></thead><tbody>
+<tr><td>Relic</td><td>1</td><td>48%</td></tr>
+<tr><td>Coins</td><td>20 + best stage × 3 + (0–20, evenly)</td><td>30%</td></tr>
+<tr><td>Gold</td><td>1</td><td>4%</td></tr>
+<tr><td>Shard</td><td>1, each of 8 3★ generals 12.5%</td><td>12%</td></tr>
+<tr><td>Meridian pill</td><td>1</td><td>1%</td></tr>
+<tr><td>Essence</td><td>2</td><td>5%</td></tr>
+</tbody></table></div>
+    <h3>Relic quality by seal level</h3>
+    <div class="table"><table><thead><tr><th>Seal</th><th>Common</th><th>Fine</th><th>Rare</th><th>Heroic</th><th>Legend</th><th>Mythic</th></tr></thead><tbody>
+<tr><td>Lv.1</td><td>95%</td><td>4.7%</td><td>0.3%</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.2</td><td>92.5%</td><td>6.9%</td><td>0.6%</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.3</td><td>91.3%</td><td>8%</td><td>0.7%</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.4</td><td>90.35%</td><td>8.85%</td><td>0.8%</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.5</td><td>89.4%</td><td>9.7%</td><td>0.9%</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.6</td><td>88.52%</td><td>10.45%</td><td>0.97%</td><td>0.06%</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.7</td><td>87.7%</td><td>11.15%</td><td>1.05%</td><td>0.1%</td><td>–</td><td>–</td></tr>
+<tr><td>Lv.8</td><td>86.92%</td><td>11.8%</td><td>1.13%</td><td>0.14%</td><td>0.01%</td><td>–</td></tr>
+<tr><td>Lv.9</td><td>86.16%</td><td>12.43%</td><td>1.2%</td><td>0.18%</td><td>0.03%</td><td>–</td></tr>
+<tr><td>Lv.10</td><td>85.35%</td><td>13.1%</td><td>1.28%</td><td>0.23%</td><td>0.04%</td><td>–</td></tr>
+<tr><td>Lv.11</td><td>82.33%</td><td>15.45%</td><td>1.86%</td><td>0.29%</td><td>0.06%</td><td>0.01%</td></tr>
+<tr><td>Lv.12</td><td>79.31%</td><td>17.79%</td><td>2.45%</td><td>0.34%</td><td>0.09%</td><td>0.02%</td></tr>
+<tr><td>Lv.13</td><td>76.02%</td><td>20.34%</td><td>3.07%</td><td>0.41%</td><td>0.12%</td><td>0.04%</td></tr>
+<tr><td>Lv.14</td><td>68.7%</td><td>26.2%</td><td>4.24%</td><td>0.62%</td><td>0.19%</td><td>0.05%</td></tr>
+<tr><td>Lv.15</td><td>60.39%</td><td>32.05%</td><td>6.03%</td><td>1.21%</td><td>0.25%</td><td>0.07%</td></tr>
+<tr><td>Lv.16</td><td>50.94%</td><td>37.91%</td><td>8.96%</td><td>1.79%</td><td>0.32%</td><td>0.08%</td></tr>
+<tr><td>Lv.17</td><td>41.43%</td><td>43.75%</td><td>11.89%</td><td>2.38%</td><td>0.43%</td><td>0.12%</td></tr>
+<tr><td>Lv.18</td><td>31.91%</td><td>49.6%</td><td>14.81%</td><td>2.96%</td><td>0.57%</td><td>0.15%</td></tr>
+<tr><td>Lv.19</td><td>22.39%</td><td>55.44%</td><td>17.74%</td><td>3.55%</td><td>0.7%</td><td>0.18%</td></tr>
+<tr><td>Lv.20</td><td>13.69%</td><td>60.45%</td><td>20.66%</td><td>4.13%</td><td>0.84%</td><td>0.23%</td></tr>
+<tr><td>Lv.21</td><td>5.5%</td><td>64.95%</td><td>23.57%</td><td>4.72%</td><td>0.97%</td><td>0.29%</td></tr>
+<tr><td>Lv.22</td><td>–</td><td>66.45%</td><td>26.49%</td><td>5.61%</td><td>1.11%</td><td>0.34%</td></tr>
+<tr><td>Lv.23</td><td>–</td><td>62.08%</td><td>29.41%</td><td>6.78%</td><td>1.33%</td><td>0.4%</td></tr>
+<tr><td>Lv.24</td><td>–</td><td>57.63%</td><td>32.31%</td><td>7.94%</td><td>1.6%</td><td>0.52%</td></tr>
+<tr><td>Lv.25</td><td>–</td><td>53.18%</td><td>35.21%</td><td>9.1%</td><td>1.87%</td><td>0.64%</td></tr>
+<tr><td>Lv.26</td><td>–</td><td>48.66%</td><td>38.1%</td><td>10.26%</td><td>2.14%</td><td>0.84%</td></tr>
+<tr><td>Lv.27</td><td>–</td><td>44.14%</td><td>40.98%</td><td>11.42%</td><td>2.41%</td><td>1.05%</td></tr>
+<tr><td>Lv.28</td><td>–</td><td>39.62%</td><td>43.86%</td><td>12.58%</td><td>2.68%</td><td>1.26%</td></tr>
+<tr><td>Lv.29</td><td>–</td><td>35.1%</td><td>46.74%</td><td>13.73%</td><td>2.95%</td><td>1.48%</td></tr>
+<tr><td>Lv.30</td><td>–</td><td>30.6%</td><td>49.6%</td><td>14.88%</td><td>3.22%</td><td>1.7%</td></tr>
+</tbody></table></div>
+    <h3>Relic kinds</h3>
+    <div class="table"><table><thead><tr><th>Relic</th><th>Base stat</th><th>Rates</th></tr></thead><tbody>
+<tr><td>Glaive</td><td>Might</td><td>12.5%</td></tr>
+<tr><td>Armor</td><td>HP</td><td>12.5%</td></tr>
+<tr><td>Helm</td><td>DEF</td><td>12.5%</td></tr>
+<tr><td>Bow</td><td>CRIT</td><td>12.5%</td></tr>
+<tr><td>Sword</td><td>Wit</td><td>12.5%</td></tr>
+<tr><td>War drum</td><td>Atk speed</td><td>12.5%</td></tr>
+<tr><td>Grain Sack</td><td>HP</td><td>12.5%</td></tr>
+<tr><td>Beacon Tower</td><td>Focus</td><td>12.5%</td></tr>
+</tbody></table></div>
+    <h3>Values by quality</h3>
+    <p class="muted">Extra stats come from 8 kinds at 12.5% each. The second never repeats the first: the other 7 are 14.2857% each.</p>
+    <div class="table"><table><thead><tr><th>Quality</th><th>Base</th><th>Extras</th><th>Extra size</th></tr></thead><tbody>
+<tr><td>Common</td><td>2~4%</td><td>0</td><td>–</td></tr>
+<tr><td>Fine</td><td>4~6.5%</td><td>0</td><td>–</td></tr>
+<tr><td>Rare</td><td>6.5~10%</td><td>1</td><td>1~3%</td></tr>
+<tr><td>Heroic</td><td>10~15%</td><td>1</td><td>2~5%</td></tr>
+<tr><td>Legend</td><td>15~22%</td><td>2</td><td>3~7%</td></tr>
+<tr><td>Mythic</td><td>22~32%</td><td>2</td><td>5~10%</td></tr>
+</tbody></table></div>
+    <h3>Common relic: every base value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>2.0%</td><td>12.8815%</td></tr>
+<tr><td>2.1%</td><td>10.8341%</td></tr>
+<tr><td>2.2%</td><td>7.7824%</td></tr>
+<tr><td>2.3%</td><td>6.4742%</td></tr>
+<tr><td>2.4%</td><td>5.6896%</td></tr>
+<tr><td>2.5%</td><td>5.1493%</td></tr>
+<tr><td>2.6%</td><td>4.7469%</td></tr>
+<tr><td>2.7%</td><td>4.4317%</td></tr>
+<tr><td>2.8%</td><td>4.1758%</td></tr>
+<tr><td>2.9%</td><td>3.9625%</td></tr>
+<tr><td>3.0%</td><td>3.781%</td></tr>
+<tr><td>3.1%</td><td>3.624%</td></tr>
+<tr><td>3.2%</td><td>3.4864%</td></tr>
+<tr><td>3.3%</td><td>3.3645%</td></tr>
+<tr><td>3.4%</td><td>3.2554%</td></tr>
+<tr><td>3.5%</td><td>3.157%</td></tr>
+<tr><td>3.6%</td><td>3.0677%</td></tr>
+<tr><td>3.7%</td><td>2.9861%</td></tr>
+<tr><td>3.8%</td><td>2.9112%</td></tr>
+<tr><td>3.9%</td><td>2.842%</td></tr>
+<tr><td>4.0%</td><td>1.3967%</td></tr>
+</tbody></table></div>
+    <h3>Fine relic: every base value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>4.0%</td><td>11.3796%</td></tr>
+<tr><td>4.1%</td><td>9.5709%</td></tr>
+<tr><td>4.2%</td><td>6.8751%</td></tr>
+<tr><td>4.3%</td><td>5.7193%</td></tr>
+<tr><td>4.4%</td><td>5.0262%</td></tr>
+<tr><td>4.5%</td><td>4.5489%</td></tr>
+<tr><td>4.6%</td><td>4.1935%</td></tr>
+<tr><td>4.7%</td><td>3.915%</td></tr>
+<tr><td>4.8%</td><td>3.6889%</td></tr>
+<tr><td>4.9%</td><td>3.5005%</td></tr>
+<tr><td>5.0%</td><td>3.3402%</td></tr>
+<tr><td>5.1%</td><td>3.2015%</td></tr>
+<tr><td>5.2%</td><td>3.0799%</td></tr>
+<tr><td>5.3%</td><td>2.9722%</td></tr>
+<tr><td>5.4%</td><td>2.8758%</td></tr>
+<tr><td>5.5%</td><td>2.7889%</td></tr>
+<tr><td>5.6%</td><td>2.71%</td></tr>
+<tr><td>5.7%</td><td>2.638%</td></tr>
+<tr><td>5.8%</td><td>2.5718%</td></tr>
+<tr><td>5.9%</td><td>2.5107%</td></tr>
+<tr><td>6.0%</td><td>2.4541%</td></tr>
+<tr><td>6.1%</td><td>2.4014%</td></tr>
+<tr><td>6.2%</td><td>2.3523%</td></tr>
+<tr><td>6.3%</td><td>2.3062%</td></tr>
+<tr><td>6.4%</td><td>2.263%</td></tr>
+<tr><td>6.5%</td><td>1.1161%</td></tr>
+</tbody></table></div>
+    <h3>Rare relic: every base value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>6.5%</td><td>9.4394%</td></tr>
+<tr><td>6.6%</td><td>7.9391%</td></tr>
+<tr><td>6.7%</td><td>5.7029%</td></tr>
+<tr><td>6.8%</td><td>4.7442%</td></tr>
+<tr><td>6.9%</td><td>4.1693%</td></tr>
+<tr><td>7.0%</td><td>3.7733%</td></tr>
+<tr><td>7.1%</td><td>3.4785%</td></tr>
+<tr><td>7.2%</td><td>3.2475%</td></tr>
+<tr><td>7.3%</td><td>3.06%</td></tr>
+<tr><td>7.4%</td><td>2.9037%</td></tr>
+<tr><td>7.5%</td><td>2.7707%</td></tr>
+<tr><td>7.6%</td><td>2.6556%</td></tr>
+<tr><td>7.7%</td><td>2.5548%</td></tr>
+<tr><td>7.8%</td><td>2.4654%</td></tr>
+<tr><td>7.9%</td><td>2.3855%</td></tr>
+<tr><td>8.0%</td><td>2.3134%</td></tr>
+<tr><td>8.1%</td><td>2.248%</td></tr>
+<tr><td>8.2%</td><td>2.1882%</td></tr>
+<tr><td>8.3%</td><td>2.1333%</td></tr>
+<tr><td>8.4%</td><td>2.0826%</td></tr>
+<tr><td>8.5%</td><td>2.0357%</td></tr>
+<tr><td>8.6%</td><td>1.992%</td></tr>
+<tr><td>8.7%</td><td>1.9512%</td></tr>
+<tr><td>8.8%</td><td>1.913%</td></tr>
+<tr><td>8.9%</td><td>1.8772%</td></tr>
+<tr><td>9.0%</td><td>1.8434%</td></tr>
+<tr><td>9.1%</td><td>1.8116%</td></tr>
+<tr><td>9.2%</td><td>1.7814%</td></tr>
+<tr><td>9.3%</td><td>1.7529%</td></tr>
+<tr><td>9.4%</td><td>1.7257%</td></tr>
+<tr><td>9.5%</td><td>1.6999%</td></tr>
+<tr><td>9.6%</td><td>1.6753%</td></tr>
+<tr><td>9.7%</td><td>1.6518%</td></tr>
+<tr><td>9.8%</td><td>1.6294%</td></tr>
+<tr><td>9.9%</td><td>1.6079%</td></tr>
+<tr><td>10.0%</td><td>0.7962%</td></tr>
+</tbody></table></div>
+    <h3>Rare relic: every extra value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>1.0%</td><td>12.8815%</td></tr>
+<tr><td>1.1%</td><td>10.8341%</td></tr>
+<tr><td>1.2%</td><td>7.7824%</td></tr>
+<tr><td>1.3%</td><td>6.4742%</td></tr>
+<tr><td>1.4%</td><td>5.6896%</td></tr>
+<tr><td>1.5%</td><td>5.1493%</td></tr>
+<tr><td>1.6%</td><td>4.7469%</td></tr>
+<tr><td>1.7%</td><td>4.4317%</td></tr>
+<tr><td>1.8%</td><td>4.1758%</td></tr>
+<tr><td>1.9%</td><td>3.9625%</td></tr>
+<tr><td>2.0%</td><td>3.781%</td></tr>
+<tr><td>2.1%</td><td>3.624%</td></tr>
+<tr><td>2.2%</td><td>3.4864%</td></tr>
+<tr><td>2.3%</td><td>3.3645%</td></tr>
+<tr><td>2.4%</td><td>3.2554%</td></tr>
+<tr><td>2.5%</td><td>3.157%</td></tr>
+<tr><td>2.6%</td><td>3.0677%</td></tr>
+<tr><td>2.7%</td><td>2.9861%</td></tr>
+<tr><td>2.8%</td><td>2.9112%</td></tr>
+<tr><td>2.9%</td><td>2.842%</td></tr>
+<tr><td>3.0%</td><td>1.3967%</td></tr>
+</tbody></table></div>
+    <h3>Heroic relic: every base value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>10.0%</td><td>7.7426%</td></tr>
+<tr><td>10.1%</td><td>6.512%</td></tr>
+<tr><td>10.2%</td><td>4.6778%</td></tr>
+<tr><td>10.3%</td><td>3.8914%</td></tr>
+<tr><td>10.4%</td><td>3.4198%</td></tr>
+<tr><td>10.5%</td><td>3.0951%</td></tr>
+<tr><td>10.6%</td><td>2.8532%</td></tr>
+<tr><td>10.7%</td><td>2.6638%</td></tr>
+<tr><td>10.8%</td><td>2.5099%</td></tr>
+<tr><td>10.9%</td><td>2.3817%</td></tr>
+<tr><td>11.0%</td><td>2.2726%</td></tr>
+<tr><td>11.1%</td><td>2.1783%</td></tr>
+<tr><td>11.2%</td><td>2.0956%</td></tr>
+<tr><td>11.3%</td><td>2.0223%</td></tr>
+<tr><td>11.4%</td><td>1.9567%</td></tr>
+<tr><td>11.5%</td><td>1.8976%</td></tr>
+<tr><td>11.6%</td><td>1.8439%</td></tr>
+<tr><td>11.7%</td><td>1.7949%</td></tr>
+<tr><td>11.8%</td><td>1.7498%</td></tr>
+<tr><td>11.9%</td><td>1.7083%</td></tr>
+<tr><td>12.0%</td><td>1.6697%</td></tr>
+<tr><td>12.1%</td><td>1.6339%</td></tr>
+<tr><td>12.2%</td><td>1.6005%</td></tr>
+<tr><td>12.3%</td><td>1.5692%</td></tr>
+<tr><td>12.4%</td><td>1.5397%</td></tr>
+<tr><td>12.5%</td><td>1.5121%</td></tr>
+<tr><td>12.6%</td><td>1.4859%</td></tr>
+<tr><td>12.7%</td><td>1.4612%</td></tr>
+<tr><td>12.8%</td><td>1.4378%</td></tr>
+<tr><td>12.9%</td><td>1.4155%</td></tr>
+<tr><td>13.0%</td><td>1.3943%</td></tr>
+<tr><td>13.1%</td><td>1.3742%</td></tr>
+<tr><td>13.2%</td><td>1.3549%</td></tr>
+<tr><td>13.3%</td><td>1.3365%</td></tr>
+<tr><td>13.4%</td><td>1.3189%</td></tr>
+<tr><td>13.5%</td><td>1.302%</td></tr>
+<tr><td>13.6%</td><td>1.2858%</td></tr>
+<tr><td>13.7%</td><td>1.2702%</td></tr>
+<tr><td>13.8%</td><td>1.2553%</td></tr>
+<tr><td>13.9%</td><td>1.2409%</td></tr>
+<tr><td>14.0%</td><td>1.227%</td></tr>
+<tr><td>14.1%</td><td>1.2136%</td></tr>
+<tr><td>14.2%</td><td>1.2007%</td></tr>
+<tr><td>14.3%</td><td>1.1882%</td></tr>
+<tr><td>14.4%</td><td>1.1761%</td></tr>
+<tr><td>14.5%</td><td>1.1644%</td></tr>
+<tr><td>14.6%</td><td>1.1531%</td></tr>
+<tr><td>14.7%</td><td>1.1421%</td></tr>
+<tr><td>14.8%</td><td>1.1315%</td></tr>
+<tr><td>14.9%</td><td>1.1211%</td></tr>
+<tr><td>15.0%</td><td>0.5568%</td></tr>
+</tbody></table></div>
+    <h3>Heroic relic: every extra value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>2.0%</td><td>10.2834%</td></tr>
+<tr><td>2.1%</td><td>8.649%</td></tr>
+<tr><td>2.2%</td><td>6.2128%</td></tr>
+<tr><td>2.3%</td><td>5.1684%</td></tr>
+<tr><td>2.4%</td><td>4.5421%</td></tr>
+<tr><td>2.5%</td><td>4.1107%</td></tr>
+<tr><td>2.6%</td><td>3.7895%</td></tr>
+<tr><td>2.7%</td><td>3.5379%</td></tr>
+<tr><td>2.8%</td><td>3.3336%</td></tr>
+<tr><td>2.9%</td><td>3.1633%</td></tr>
+<tr><td>3.0%</td><td>3.0184%</td></tr>
+<tr><td>3.1%</td><td>2.8931%</td></tr>
+<tr><td>3.2%</td><td>2.7832%</td></tr>
+<tr><td>3.3%</td><td>2.6859%</td></tr>
+<tr><td>3.4%</td><td>2.5988%</td></tr>
+<tr><td>3.5%</td><td>2.5203%</td></tr>
+<tr><td>3.6%</td><td>2.449%</td></tr>
+<tr><td>3.7%</td><td>2.3838%</td></tr>
+<tr><td>3.8%</td><td>2.324%</td></tr>
+<tr><td>3.9%</td><td>2.2688%</td></tr>
+<tr><td>4.0%</td><td>2.2177%</td></tr>
+<tr><td>4.1%</td><td>2.1701%</td></tr>
+<tr><td>4.2%</td><td>2.1257%</td></tr>
+<tr><td>4.3%</td><td>2.0841%</td></tr>
+<tr><td>4.4%</td><td>2.045%</td></tr>
+<tr><td>4.5%</td><td>2.0082%</td></tr>
+<tr><td>4.6%</td><td>1.9735%</td></tr>
+<tr><td>4.7%</td><td>1.9407%</td></tr>
+<tr><td>4.8%</td><td>1.9096%</td></tr>
+<tr><td>4.9%</td><td>1.88%</td></tr>
+<tr><td>5.0%</td><td>0.9294%</td></tr>
+</tbody></table></div>
+    <h3>Legend relic: every base value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>15.0%</td><td>6.4225%</td></tr>
+<tr><td>15.1%</td><td>5.4017%</td></tr>
+<tr><td>15.2%</td><td>3.8802%</td></tr>
+<tr><td>15.3%</td><td>3.2279%</td></tr>
+<tr><td>15.4%</td><td>2.8368%</td></tr>
+<tr><td>15.5%</td><td>2.5674%</td></tr>
+<tr><td>15.6%</td><td>2.3667%</td></tr>
+<tr><td>15.7%</td><td>2.2096%</td></tr>
+<tr><td>15.8%</td><td>2.082%</td></tr>
+<tr><td>15.9%</td><td>1.9756%</td></tr>
+<tr><td>16.0%</td><td>1.8851%</td></tr>
+<tr><td>16.1%</td><td>1.8069%</td></tr>
+<tr><td>16.2%</td><td>1.7383%</td></tr>
+<tr><td>16.3%</td><td>1.6775%</td></tr>
+<tr><td>16.4%</td><td>1.6231%</td></tr>
+<tr><td>16.5%</td><td>1.574%</td></tr>
+<tr><td>16.6%</td><td>1.5295%</td></tr>
+<tr><td>16.7%</td><td>1.4888%</td></tr>
+<tr><td>16.8%</td><td>1.4515%</td></tr>
+<tr><td>16.9%</td><td>1.417%</td></tr>
+<tr><td>17.0%</td><td>1.3851%</td></tr>
+<tr><td>17.1%</td><td>1.3553%</td></tr>
+<tr><td>17.2%</td><td>1.3276%</td></tr>
+<tr><td>17.3%</td><td>1.3016%</td></tr>
+<tr><td>17.4%</td><td>1.2772%</td></tr>
+<tr><td>17.5%</td><td>1.2543%</td></tr>
+<tr><td>17.6%</td><td>1.2326%</td></tr>
+<tr><td>17.7%</td><td>1.2121%</td></tr>
+<tr><td>17.8%</td><td>1.1926%</td></tr>
+<tr><td>17.9%</td><td>1.1742%</td></tr>
+<tr><td>18.0%</td><td>1.1566%</td></tr>
+<tr><td>18.1%</td><td>1.1399%</td></tr>
+<tr><td>18.2%</td><td>1.1239%</td></tr>
+<tr><td>18.3%</td><td>1.1086%</td></tr>
+<tr><td>18.4%</td><td>1.094%</td></tr>
+<tr><td>18.5%</td><td>1.08%</td></tr>
+<tr><td>18.6%</td><td>1.0666%</td></tr>
+<tr><td>18.7%</td><td>1.0537%</td></tr>
+<tr><td>18.8%</td><td>1.0413%</td></tr>
+<tr><td>18.9%</td><td>1.0293%</td></tr>
+<tr><td>19.0%</td><td>1.0178%</td></tr>
+<tr><td>19.1%</td><td>1.0067%</td></tr>
+<tr><td>19.2%</td><td>0.9959%</td></tr>
+<tr><td>19.3%</td><td>0.9856%</td></tr>
+<tr><td>19.4%</td><td>0.9756%</td></tr>
+<tr><td>19.5%</td><td>0.9659%</td></tr>
+<tr><td>19.6%</td><td>0.9565%</td></tr>
+<tr><td>19.7%</td><td>0.9474%</td></tr>
+<tr><td>19.8%</td><td>0.9386%</td></tr>
+<tr><td>19.9%</td><td>0.93%</td></tr>
+<tr><td>20.0%</td><td>0.9217%</td></tr>
+<tr><td>20.1%</td><td>0.9136%</td></tr>
+<tr><td>20.2%</td><td>0.9058%</td></tr>
+<tr><td>20.3%</td><td>0.8981%</td></tr>
+<tr><td>20.4%</td><td>0.8907%</td></tr>
+<tr><td>20.5%</td><td>0.8835%</td></tr>
+<tr><td>20.6%</td><td>0.8764%</td></tr>
+<tr><td>20.7%</td><td>0.8695%</td></tr>
+<tr><td>20.8%</td><td>0.8628%</td></tr>
+<tr><td>20.9%</td><td>0.8563%</td></tr>
+<tr><td>21.0%</td><td>0.8499%</td></tr>
+<tr><td>21.1%</td><td>0.8437%</td></tr>
+<tr><td>21.2%</td><td>0.8376%</td></tr>
+<tr><td>21.3%</td><td>0.8317%</td></tr>
+<tr><td>21.4%</td><td>0.8259%</td></tr>
+<tr><td>21.5%</td><td>0.8202%</td></tr>
+<tr><td>21.6%</td><td>0.8147%</td></tr>
+<tr><td>21.7%</td><td>0.8093%</td></tr>
+<tr><td>21.8%</td><td>0.8039%</td></tr>
+<tr><td>21.9%</td><td>0.7987%</td></tr>
+<tr><td>22.0%</td><td>0.3975%</td></tr>
+</tbody></table></div>
+    <h3>Legend relic: every extra value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>3.0%</td><td>8.7645%</td></tr>
+<tr><td>3.1%</td><td>7.3715%</td></tr>
+<tr><td>3.2%</td><td>5.2951%</td></tr>
+<tr><td>3.3%</td><td>4.405%</td></tr>
+<tr><td>3.4%</td><td>3.8712%</td></tr>
+<tr><td>3.5%</td><td>3.5035%</td></tr>
+<tr><td>3.6%</td><td>3.2298%</td></tr>
+<tr><td>3.7%</td><td>3.0153%</td></tr>
+<tr><td>3.8%</td><td>2.8412%</td></tr>
+<tr><td>3.9%</td><td>2.6961%</td></tr>
+<tr><td>4.0%</td><td>2.5726%</td></tr>
+<tr><td>4.1%</td><td>2.4658%</td></tr>
+<tr><td>4.2%</td><td>2.3721%</td></tr>
+<tr><td>4.3%</td><td>2.2892%</td></tr>
+<tr><td>4.4%</td><td>2.2149%</td></tr>
+<tr><td>4.5%</td><td>2.148%</td></tr>
+<tr><td>4.6%</td><td>2.0873%</td></tr>
+<tr><td>4.7%</td><td>2.0317%</td></tr>
+<tr><td>4.8%</td><td>1.9808%</td></tr>
+<tr><td>4.9%</td><td>1.9337%</td></tr>
+<tr><td>5.0%</td><td>1.8901%</td></tr>
+<tr><td>5.1%</td><td>1.8496%</td></tr>
+<tr><td>5.2%</td><td>1.8117%</td></tr>
+<tr><td>5.3%</td><td>1.7762%</td></tr>
+<tr><td>5.4%</td><td>1.743%</td></tr>
+<tr><td>5.5%</td><td>1.7116%</td></tr>
+<tr><td>5.6%</td><td>1.682%</td></tr>
+<tr><td>5.7%</td><td>1.654%</td></tr>
+<tr><td>5.8%</td><td>1.6275%</td></tr>
+<tr><td>5.9%</td><td>1.6023%</td></tr>
+<tr><td>6.0%</td><td>1.5784%</td></tr>
+<tr><td>6.1%</td><td>1.5555%</td></tr>
+<tr><td>6.2%</td><td>1.5337%</td></tr>
+<tr><td>6.3%</td><td>1.5129%</td></tr>
+<tr><td>6.4%</td><td>1.493%</td></tr>
+<tr><td>6.5%</td><td>1.4738%</td></tr>
+<tr><td>6.6%</td><td>1.4555%</td></tr>
+<tr><td>6.7%</td><td>1.4379%</td></tr>
+<tr><td>6.8%</td><td>1.4209%</td></tr>
+<tr><td>6.9%</td><td>1.4046%</td></tr>
+<tr><td>7.0%</td><td>0.6964%</td></tr>
+</tbody></table></div>
+    <h3>Mythic relic: every base value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>22.0%</td><td>5.2681%</td></tr>
+<tr><td>22.1%</td><td>4.4307%</td></tr>
+<tr><td>22.2%</td><td>3.1827%</td></tr>
+<tr><td>22.3%</td><td>2.6477%</td></tr>
+<tr><td>22.4%</td><td>2.3268%</td></tr>
+<tr><td>22.5%</td><td>2.1059%</td></tr>
+<tr><td>22.6%</td><td>1.9413%</td></tr>
+<tr><td>22.7%</td><td>1.8124%</td></tr>
+<tr><td>22.8%</td><td>1.7078%</td></tr>
+<tr><td>22.9%</td><td>1.6205%</td></tr>
+<tr><td>23.0%</td><td>1.5463%</td></tr>
+<tr><td>23.1%</td><td>1.4821%</td></tr>
+<tr><td>23.2%</td><td>1.4258%</td></tr>
+<tr><td>23.3%</td><td>1.3759%</td></tr>
+<tr><td>23.4%</td><td>1.3313%</td></tr>
+<tr><td>23.5%</td><td>1.2911%</td></tr>
+<tr><td>23.6%</td><td>1.2546%</td></tr>
+<tr><td>23.7%</td><td>1.2212%</td></tr>
+<tr><td>23.8%</td><td>1.1906%</td></tr>
+<tr><td>23.9%</td><td>1.1623%</td></tr>
+<tr><td>24.0%</td><td>1.1361%</td></tr>
+<tr><td>24.1%</td><td>1.1117%</td></tr>
+<tr><td>24.2%</td><td>1.089%</td></tr>
+<tr><td>24.3%</td><td>1.0676%</td></tr>
+<tr><td>24.4%</td><td>1.0476%</td></tr>
+<tr><td>24.5%</td><td>1.0288%</td></tr>
+<tr><td>24.6%</td><td>1.011%</td></tr>
+<tr><td>24.7%</td><td>0.9942%</td></tr>
+<tr><td>24.8%</td><td>0.9782%</td></tr>
+<tr><td>24.9%</td><td>0.9631%</td></tr>
+<tr><td>25.0%</td><td>0.9487%</td></tr>
+<tr><td>25.1%</td><td>0.935%</td></tr>
+<tr><td>25.2%</td><td>0.9219%</td></tr>
+<tr><td>25.3%</td><td>0.9094%</td></tr>
+<tr><td>25.4%</td><td>0.8974%</td></tr>
+<tr><td>25.5%</td><td>0.8859%</td></tr>
+<tr><td>25.6%</td><td>0.8749%</td></tr>
+<tr><td>25.7%</td><td>0.8643%</td></tr>
+<tr><td>25.8%</td><td>0.8541%</td></tr>
+<tr><td>25.9%</td><td>0.8443%</td></tr>
+<tr><td>26.0%</td><td>0.8348%</td></tr>
+<tr><td>26.1%</td><td>0.8257%</td></tr>
+<tr><td>26.2%</td><td>0.8169%</td></tr>
+<tr><td>26.3%</td><td>0.8084%</td></tr>
+<tr><td>26.4%</td><td>0.8002%</td></tr>
+<tr><td>26.5%</td><td>0.7922%</td></tr>
+<tr><td>26.6%</td><td>0.7845%</td></tr>
+<tr><td>26.7%</td><td>0.7771%</td></tr>
+<tr><td>26.8%</td><td>0.7698%</td></tr>
+<tr><td>26.9%</td><td>0.7628%</td></tr>
+<tr><td>27.0%</td><td>0.756%</td></tr>
+<tr><td>27.1%</td><td>0.7494%</td></tr>
+<tr><td>27.2%</td><td>0.7429%</td></tr>
+<tr><td>27.3%</td><td>0.7367%</td></tr>
+<tr><td>27.4%</td><td>0.7306%</td></tr>
+<tr><td>27.5%</td><td>0.7246%</td></tr>
+<tr><td>27.6%</td><td>0.7189%</td></tr>
+<tr><td>27.7%</td><td>0.7132%</td></tr>
+<tr><td>27.8%</td><td>0.7077%</td></tr>
+<tr><td>27.9%</td><td>0.7024%</td></tr>
+<tr><td>28.0%</td><td>0.6972%</td></tr>
+<tr><td>28.1%</td><td>0.6921%</td></tr>
+<tr><td>28.2%</td><td>0.6871%</td></tr>
+<tr><td>28.3%</td><td>0.6822%</td></tr>
+<tr><td>28.4%</td><td>0.6774%</td></tr>
+<tr><td>28.5%</td><td>0.6728%</td></tr>
+<tr><td>28.6%</td><td>0.6682%</td></tr>
+<tr><td>28.7%</td><td>0.6638%</td></tr>
+<tr><td>28.8%</td><td>0.6594%</td></tr>
+<tr><td>28.9%</td><td>0.6552%</td></tr>
+<tr><td>29.0%</td><td>0.651%</td></tr>
+<tr><td>29.1%</td><td>0.6469%</td></tr>
+<tr><td>29.2%</td><td>0.6429%</td></tr>
+<tr><td>29.3%</td><td>0.639%</td></tr>
+<tr><td>29.4%</td><td>0.6351%</td></tr>
+<tr><td>29.5%</td><td>0.6313%</td></tr>
+<tr><td>29.6%</td><td>0.6276%</td></tr>
+<tr><td>29.7%</td><td>0.624%</td></tr>
+<tr><td>29.8%</td><td>0.6204%</td></tr>
+<tr><td>29.9%</td><td>0.6169%</td></tr>
+<tr><td>30.0%</td><td>0.6135%</td></tr>
+<tr><td>30.1%</td><td>0.6101%</td></tr>
+<tr><td>30.2%</td><td>0.6068%</td></tr>
+<tr><td>30.3%</td><td>0.6035%</td></tr>
+<tr><td>30.4%</td><td>0.6003%</td></tr>
+<tr><td>30.5%</td><td>0.5972%</td></tr>
+<tr><td>30.6%</td><td>0.5941%</td></tr>
+<tr><td>30.7%</td><td>0.591%</td></tr>
+<tr><td>30.8%</td><td>0.588%</td></tr>
+<tr><td>30.9%</td><td>0.5851%</td></tr>
+<tr><td>31.0%</td><td>0.5822%</td></tr>
+<tr><td>31.1%</td><td>0.5793%</td></tr>
+<tr><td>31.2%</td><td>0.5765%</td></tr>
+<tr><td>31.3%</td><td>0.5738%</td></tr>
+<tr><td>31.4%</td><td>0.571%</td></tr>
+<tr><td>31.5%</td><td>0.5684%</td></tr>
+<tr><td>31.6%</td><td>0.5657%</td></tr>
+<tr><td>31.7%</td><td>0.5631%</td></tr>
+<tr><td>31.8%</td><td>0.5606%</td></tr>
+<tr><td>31.9%</td><td>0.558%</td></tr>
+<tr><td>32.0%</td><td>0.2781%</td></tr>
+</tbody></table></div>
+    <h3>Mythic relic: every extra value</h3>
+    <div class="table"><table><thead><tr><th>Value</th><th>Rates</th></tr></thead><tbody>
+<tr><td>5.0%</td><td>7.7426%</td></tr>
+<tr><td>5.1%</td><td>6.512%</td></tr>
+<tr><td>5.2%</td><td>4.6778%</td></tr>
+<tr><td>5.3%</td><td>3.8914%</td></tr>
+<tr><td>5.4%</td><td>3.4198%</td></tr>
+<tr><td>5.5%</td><td>3.0951%</td></tr>
+<tr><td>5.6%</td><td>2.8532%</td></tr>
+<tr><td>5.7%</td><td>2.6638%</td></tr>
+<tr><td>5.8%</td><td>2.5099%</td></tr>
+<tr><td>5.9%</td><td>2.3817%</td></tr>
+<tr><td>6.0%</td><td>2.2726%</td></tr>
+<tr><td>6.1%</td><td>2.1783%</td></tr>
+<tr><td>6.2%</td><td>2.0956%</td></tr>
+<tr><td>6.3%</td><td>2.0223%</td></tr>
+<tr><td>6.4%</td><td>1.9567%</td></tr>
+<tr><td>6.5%</td><td>1.8976%</td></tr>
+<tr><td>6.6%</td><td>1.8439%</td></tr>
+<tr><td>6.7%</td><td>1.7949%</td></tr>
+<tr><td>6.8%</td><td>1.7498%</td></tr>
+<tr><td>6.9%</td><td>1.7083%</td></tr>
+<tr><td>7.0%</td><td>1.6697%</td></tr>
+<tr><td>7.1%</td><td>1.6339%</td></tr>
+<tr><td>7.2%</td><td>1.6005%</td></tr>
+<tr><td>7.3%</td><td>1.5692%</td></tr>
+<tr><td>7.4%</td><td>1.5397%</td></tr>
+<tr><td>7.5%</td><td>1.5121%</td></tr>
+<tr><td>7.6%</td><td>1.4859%</td></tr>
+<tr><td>7.7%</td><td>1.4612%</td></tr>
+<tr><td>7.8%</td><td>1.4378%</td></tr>
+<tr><td>7.9%</td><td>1.4155%</td></tr>
+<tr><td>8.0%</td><td>1.3943%</td></tr>
+<tr><td>8.1%</td><td>1.3742%</td></tr>
+<tr><td>8.2%</td><td>1.3549%</td></tr>
+<tr><td>8.3%</td><td>1.3365%</td></tr>
+<tr><td>8.4%</td><td>1.3189%</td></tr>
+<tr><td>8.5%</td><td>1.302%</td></tr>
+<tr><td>8.6%</td><td>1.2858%</td></tr>
+<tr><td>8.7%</td><td>1.2702%</td></tr>
+<tr><td>8.8%</td><td>1.2553%</td></tr>
+<tr><td>8.9%</td><td>1.2409%</td></tr>
+<tr><td>9.0%</td><td>1.227%</td></tr>
+<tr><td>9.1%</td><td>1.2136%</td></tr>
+<tr><td>9.2%</td><td>1.2007%</td></tr>
+<tr><td>9.3%</td><td>1.1882%</td></tr>
+<tr><td>9.4%</td><td>1.1761%</td></tr>
+<tr><td>9.5%</td><td>1.1644%</td></tr>
+<tr><td>9.6%</td><td>1.1531%</td></tr>
+<tr><td>9.7%</td><td>1.1421%</td></tr>
+<tr><td>9.8%</td><td>1.1315%</td></tr>
+<tr><td>9.9%</td><td>1.1211%</td></tr>
+<tr><td>10.0%</td><td>0.5568%</td></tr>
+</tbody></table></div>
+    <h2 id="meridian">Meridians</h2>
+    <p>Without a Peak roll, roll 40 is always Peak. Each slot is counted apart. Opening and rerolling have the same rates.</p>
+    <h3>Grade rates</h3>
+    <div class="table"><table><thead><tr><th>Grade</th><th>No. 1–39</th><th>No. 40</th></tr></thead><tbody>
+<tr><td>Low</td><td>70%</td><td>0%</td></tr>
+<tr><td>High</td><td>25%</td><td>0%</td></tr>
+<tr><td>Peak</td><td>5%</td><td>100%</td></tr>
+</tbody></table></div>
+    <h3>Effects for points 1–7</h3>
+    <div class="table"><table><thead><tr><th>Effect</th><th>Warrior</th><th>Tactician</th></tr></thead><tbody>
+<tr><td>HP</td><td>8.7719%</td><td>8.1967%</td></tr>
+<tr><td>Might</td><td>19.2982%</td><td>3.2787%</td></tr>
+<tr><td>Wit</td><td>3.5088%</td><td>18.0328%</td></tr>
+<tr><td>Atk speed</td><td>8.7719%</td><td>8.1967%</td></tr>
+<tr><td>Focus</td><td>8.7719%</td><td>8.1967%</td></tr>
+<tr><td>CRIT</td><td>15.7895%</td><td>8.1967%</td></tr>
+<tr><td>DEF</td><td>8.7719%</td><td>8.1967%</td></tr>
+<tr><td>Evasion</td><td>8.7719%</td><td>8.1967%</td></tr>
+<tr><td>Cooldown</td><td>8.7719%</td><td>14.7541%</td></tr>
+<tr><td>Skill chance</td><td>8.7719%</td><td>14.7541%</td></tr>
+</tbody></table></div>
+    <h3>Effects for point 8</h3>
+    <div class="table"><table><thead><tr><th>Effect</th><th>Rates</th></tr></thead><tbody>
+<tr><td>Lifesteal</td><td>33.3333%</td></tr>
+<tr><td>Reflect</td><td>33.3333%</td></tr>
+<tr><td>Regen</td><td>33.3333%</td></tr>
+</tbody></table></div>
+    <h3>Effect size at level 1</h3>
+    <div class="table"><table><thead><tr><th>Effect</th><th>Low</th><th>High</th><th>Peak</th></tr></thead><tbody>
+<tr><td>HP</td><td>1.5~3.6%</td><td>3.6~6.6%</td><td>6.0~9.0%</td></tr>
+<tr><td>Might</td><td>1.5~3.6%</td><td>3.6~6.6%</td><td>6.0~9.0%</td></tr>
+<tr><td>Wit</td><td>1.5~3.6%</td><td>3.6~6.6%</td><td>6.0~9.0%</td></tr>
+<tr><td>Atk speed</td><td>1.0~2.4%</td><td>2.4~4.4%</td><td>4.0~6.0%</td></tr>
+<tr><td>Focus</td><td>1.0~2.4%</td><td>2.4~4.4%</td><td>4.0~6.0%</td></tr>
+<tr><td>CRIT</td><td>0.75~1.8%</td><td>1.8~3.3%</td><td>3.0~4.5%</td></tr>
+<tr><td>DEF</td><td>1.5~3.6%</td><td>3.6~6.6%</td><td>6.0~9.0%</td></tr>
+<tr><td>Evasion</td><td>0.75~1.8%</td><td>1.8~3.3%</td><td>3.0~4.5%</td></tr>
+<tr><td>Cooldown</td><td>1.0~2.4%</td><td>2.4~4.4%</td><td>4.0~6.0%</td></tr>
+<tr><td>Skill chance</td><td>1.0~2.4%</td><td>2.4~4.4%</td><td>4.0~6.0%</td></tr>
+<tr><td>Lifesteal</td><td>0.5~1.2%</td><td>1.2~2.2%</td><td>2.0~3.0%</td></tr>
+<tr><td>Reflect</td><td>0.5~1.2%</td><td>1.2~2.2%</td><td>2.0~3.0%</td></tr>
+<tr><td>Regen</td><td>0.25~0.6%</td><td>0.6~1.1%</td><td>1.0~1.5%</td></tr>
+</tbody></table></div>
+    <h3>Where in the range it lands</h3>
+    <p class="muted">0% is the lowest value of the grade and 100% the highest. The spot is an even draw from 0–1 raised to the power 1.8 (in steps of 0.1%).</p>
+    <div class="table"><table><thead><tr><th>Spot</th><th>Rates</th></tr></thead><tbody>
+<tr><td>0~10%</td><td>27.9028%</td></tr>
+<tr><td>10~20%</td><td>13.0502%</td></tr>
+<tr><td>20~30%</td><td>10.3229%</td></tr>
+<tr><td>30~40%</td><td>8.8724%</td></tr>
+<tr><td>40~50%</td><td>7.929%</td></tr>
+<tr><td>50~60%</td><td>7.2499%</td></tr>
+<tr><td>60~70%</td><td>6.7298%</td></tr>
+<tr><td>70~80%</td><td>6.3144%</td></tr>
+<tr><td>80~90%</td><td>5.9723%</td></tr>
+<tr><td>90~100%</td><td>5.6562%</td></tr>
+</tbody></table></div>
+    <h2 id="tactic">Tactics</h2>
+    <p>Without a Peak roll, roll 80 is always Peak. Each slot is counted apart. Opening and rerolling have the same rates.</p>
+    <h3>Grade rates</h3>
+    <div class="table"><table><thead><tr><th>Grade</th><th>No. 1–79</th><th>No. 80</th></tr></thead><tbody>
+<tr><td>Low</td><td>78%</td><td>0%</td></tr>
+<tr><td>High</td><td>20%</td><td>0%</td></tr>
+<tr><td>Peak</td><td>2%</td><td>100%</td></tr>
+</tbody></table></div>
+    <h3>Tactic effects</h3>
+    <div class="table"><table><thead><tr><th>Effect</th><th>Rates</th></tr></thead><tbody>
+<tr><td>HP</td><td>6.6667%</td></tr>
+<tr><td>Might</td><td>6.6667%</td></tr>
+<tr><td>Wit</td><td>6.6667%</td></tr>
+<tr><td>Atk speed</td><td>6.6667%</td></tr>
+<tr><td>Focus</td><td>6.6667%</td></tr>
+<tr><td>CRIT</td><td>6.6667%</td></tr>
+<tr><td>DEF</td><td>6.6667%</td></tr>
+<tr><td>Evasion</td><td>6.6667%</td></tr>
+<tr><td>Cooldown</td><td>6.6667%</td></tr>
+<tr><td>Skill chance</td><td>6.6667%</td></tr>
+<tr><td>Lifesteal</td><td>6.6667%</td></tr>
+<tr><td>Reflect</td><td>6.6667%</td></tr>
+<tr><td>Regen</td><td>6.6667%</td></tr>
+<tr><td>Skill damage</td><td>6.6667%</td></tr>
+<tr><td>Dissolve</td><td>6.6667%</td></tr>
+</tbody></table></div>
+    <h3>Effect size</h3>
+    <div class="table"><table><thead><tr><th>Effect</th><th>Low</th><th>High</th><th>Peak</th></tr></thead><tbody>
+<tr><td>HP</td><td>5.25~12.6%</td><td>12.6~23.1%</td><td>21.0~31.5%</td></tr>
+<tr><td>Might</td><td>5.25~12.6%</td><td>12.6~23.1%</td><td>21.0~31.5%</td></tr>
+<tr><td>Wit</td><td>5.25~12.6%</td><td>12.6~23.1%</td><td>21.0~31.5%</td></tr>
+<tr><td>Atk speed</td><td>3.5~8.4%</td><td>8.4~15.4%</td><td>14.0~21.0%</td></tr>
+<tr><td>Focus</td><td>3.5~8.4%</td><td>8.4~15.4%</td><td>14.0~21.0%</td></tr>
+<tr><td>CRIT</td><td>2.62~6.3%</td><td>6.3~11.55%</td><td>10.5~15.75%</td></tr>
+<tr><td>DEF</td><td>5.25~12.6%</td><td>12.6~23.1%</td><td>21.0~31.5%</td></tr>
+<tr><td>Evasion</td><td>2.62~6.3%</td><td>6.3~11.55%</td><td>10.5~15.75%</td></tr>
+<tr><td>Cooldown</td><td>3.5~8.4%</td><td>8.4~15.4%</td><td>14.0~21.0%</td></tr>
+<tr><td>Skill chance</td><td>3.5~8.4%</td><td>8.4~15.4%</td><td>14.0~21.0%</td></tr>
+<tr><td>Lifesteal</td><td>1.75~4.2%</td><td>4.2~7.7%</td><td>7.0~10.5%</td></tr>
+<tr><td>Reflect</td><td>1.75~4.2%</td><td>4.2~7.7%</td><td>7.0~10.5%</td></tr>
+<tr><td>Regen</td><td>0.88~2.1%</td><td>2.1~3.85%</td><td>3.5~5.25%</td></tr>
+<tr><td>Skill damage</td><td>5.25~12.6%</td><td>12.6~23.1%</td><td>21.0~31.5%</td></tr>
+<tr><td>Dissolve</td><td>1.75~4.2%</td><td>4.2~7.7%</td><td>7.0~10.5%</td></tr>
+</tbody></table></div>
+    <h3>Where in the range it lands</h3>
+    <p class="muted">0% is the lowest value of the grade and 100% the highest. The spot is an even draw from 0–1 raised to the power 1.8 (in steps of 0.1%).</p>
+    <div class="table"><table><thead><tr><th>Spot</th><th>Rates</th></tr></thead><tbody>
+<tr><td>0~10%</td><td>27.9028%</td></tr>
+<tr><td>10~20%</td><td>13.0502%</td></tr>
+<tr><td>20~30%</td><td>10.3229%</td></tr>
+<tr><td>30~40%</td><td>8.8724%</td></tr>
+<tr><td>40~50%</td><td>7.929%</td></tr>
+<tr><td>50~60%</td><td>7.2499%</td></tr>
+<tr><td>60~70%</td><td>6.7298%</td></tr>
+<tr><td>70~80%</td><td>6.3144%</td></tr>
+<tr><td>80~90%</td><td>5.9723%</td></tr>
+<tr><td>90~100%</td><td>5.6562%</td></tr>
+</tbody></table></div>
+    <footer>
+      <p><b>Contact</b><br>Questions about this policy or the game? Contact owlzworks at <a href="mailto:contact@owlz.works">contact@owlz.works</a>.</p>
+      <p>© Jade Seal</p>
+    </footer>
+  </div>
+</body>
+</html>
